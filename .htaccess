@@ -1,4 +1,5 @@
 RewriteEngine On
+RewriteRule ^celulares/(index\.html)?$ celulares/lista.php [L]
 RewriteRule ^$ inicio.php [L]
 RewriteRule ^mcp/server-card/?$ .well-known/mcp/server-card.json [L]
 AddType text/markdown .md
