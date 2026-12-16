@@ -1,0 +1,11 @@
+{
+  "$schema":"https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version":"1.0",
+  "name":"muito-mais-tech",
+  "protocolVersion":"2025-06-18",
+  "serverInfo":{"name":"muito-mais-tech","title":"Muito Mais Tech","version":"1.0.0"},
+  "description":"Consulta pública do catálogo de guias e páginas do Muito Mais Tech.",
+  "endpoint":"https://muitomaistech.com/mcp.php",
+  "transport":{"type":"streamable-http","endpoint":"https://muitomaistech.com/mcp.php"},
+  "capabilities":{"resources":{"listChanged":false,"subscribe":false}}
+}
