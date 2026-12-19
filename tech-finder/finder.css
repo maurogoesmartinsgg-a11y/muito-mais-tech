@@ -60,3 +60,20 @@
 .tf-empty{padding:24px;border:1px dashed #51735a;border-radius:10px;color:#c8dacf;grid-column:1/-1}
 @media(max-width:600px){.tf-hero{padding:19px;min-height:0;border-radius:13px}.tf-hero h2{font-size:28px}.tf-modes{margin-top:16px}.tf-fields{gap:0 9px}.tf-field input,.tf-field select{font-size:16px;padding:10px 8px}.tf-money input{padding-left:34px}.tf-mode{font-size:.77rem}.tf-results{width:calc(100% - 24px);padding:14px;scroll-margin-top:115px}.tf-results-head{flex-wrap:wrap}.tf-compare-grid{gap:8px}.tf-compare-grid .tf-body{padding:10px}.tf-compare-grid .tf-body h3{font-size:.9rem}.tf-compare-grid .tf-price{font-size:1rem}.tf-compare-grid .tf-note,.tf-compare-grid .tf-mini-specs{display:none}.tf-table th,.tf-table td{padding:9px 6px;font-size:.75rem}.tf-table th:first-child{width:25%}}
 @media(prefers-reduced-motion:reduce){.tf-hero *,.tf-results *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Keep the comparison compact and avoid cropping model illustrations. */
+.tf-hero{scroll-margin-top:110px}
+#tf-product-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+#tf-product-list>.tf-product:only-child{max-width:390px}
+.tf-photo img{object-fit:contain}
+.tf-compare-grid .tf-product{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:start}
+.tf-compare-grid .tf-photo{aspect-ratio:1/1;border-radius:0 0 9px 0}
+.tf-compare-grid .tf-photo span{font-size:.6rem;bottom:4px;right:4px;left:4px;text-align:center}
+.tf-compare-grid .tf-mini-specs,.tf-compare-grid .tf-note{display:none}
+.tf-compare-grid .tf-body{gap:7px;padding:12px}
+.tf-compare-grid .tf-body h3{font-size:1rem}
+.tf-compare-grid .tf-price{font-size:1.12rem}
+.tf-compare-grid .tf-card-actions{margin-top:4px}
+.tf-compare-grid .tf-card-actions a{min-height:34px;padding:7px;font-size:.74rem}
+@media(max-width:700px){.tf-compare-grid .tf-product{display:flex;flex-direction:column;align-items:stretch}.tf-compare-grid .tf-photo{aspect-ratio:16/9;border-radius:0}.tf-compare-grid .tf-body{padding:10px}.tf-compare-grid .tf-card-actions a{word-break:break-word}.tf-compare-grid .tf-body h3{font-size:.92rem}}
+@media(max-width:420px){.tf-fields{grid-template-columns:minmax(0,1fr)}.tf-modes{gap:4px}}
+.tf-add:disabled{opacity:.45;cursor:not-allowed}

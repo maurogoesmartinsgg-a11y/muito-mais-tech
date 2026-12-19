@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-19",
   "categories": [
     "Celulares",
@@ -33,7 +33,12 @@
         "Taxa de atualização": "60 Hz",
         "Armazenamento": "128 GB",
         "Câmera traseira": "48 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "iOS",
+        "Reprodução de vídeo (fabricante)": "Até 26 h (teste Apple)",
+        "Câmera frontal": "12 MP",
+        "Conector": "USB-C",
+        "Resistência": "IP68 (teste de laboratório)"
       },
       "note": "Econômico dentro da linha Apple; sem MagSafe e ultra-angular.",
       "source": "https://support.apple.com/pt-br/122208",
@@ -63,7 +68,12 @@
         "Taxa de atualização": "60 Hz",
         "Armazenamento": "256 GB",
         "Câmera traseira": "48 + 12 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "iOS",
+        "Reprodução de vídeo (fabricante)": "Até 22 h (teste Apple)",
+        "Câmera frontal": "12 MP",
+        "Conector": "USB-C",
+        "Resistência": "IP68 (teste de laboratório)"
       },
       "note": "Duas câmeras e MagSafe; tela de 60 Hz.",
       "source": "https://support.apple.com/pt-br/121029",
@@ -93,7 +103,12 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "128 GB",
         "Câmera traseira": "48 + 48 + 12 MP · zoom 5×",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "iOS",
+        "Reprodução de vídeo (fabricante)": "Até 27 h (teste Apple)",
+        "Câmera frontal": "12 MP",
+        "Conector": "USB-C",
+        "Resistência": "IP68 (teste de laboratório)"
       },
       "note": "Caixa aberta: confira saúde da bateria e garantia.",
       "source": "https://support.apple.com/pt-br/121031",
@@ -122,7 +137,12 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "256 GB",
         "Câmera traseira": "48 + 48 + 12 MP · zoom 5×",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "iOS",
+        "Reprodução de vídeo (fabricante)": "Até 33 h (teste Apple)",
+        "Câmera frontal": "12 MP",
+        "Conector": "USB-C",
+        "Resistência": "IP68 (teste de laboratório)"
       },
       "note": "Tela ampla; oferta de caixa aberta.",
       "source": "https://support.apple.com/pt-br/121032",
@@ -153,7 +173,12 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "256 GB",
         "Câmera traseira": "48 + 48 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "iOS",
+        "Reprodução de vídeo (fabricante)": "Até 30 h (teste Apple)",
+        "Câmera frontal": "18 MP Center Stage",
+        "Conector": "USB-C",
+        "Resistência": "IP68 (teste de laboratório)"
       },
       "note": "Tela de até 120 Hz; sem teleobjetiva dedicada.",
       "source": "https://support.apple.com/pt-br/125089",
@@ -182,7 +207,12 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "512 GB",
         "Câmera traseira": "48 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "iOS",
+        "Reprodução de vídeo (fabricante)": "Até 27 h (teste Apple)",
+        "Câmera frontal": "18 MP Center Stage",
+        "Conector": "USB-C",
+        "Resistência": "IP68 (teste de laboratório)"
       },
       "note": "Somente eSIM; câmera traseira única.",
       "source": "https://support.apple.com/pt-br/125092",
@@ -212,7 +242,12 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "512 GB",
         "Câmera traseira": "48 + 48 + 48 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "iOS",
+        "Reprodução de vídeo (fabricante)": "Até 31 h (teste Apple)",
+        "Câmera frontal": "18 MP Center Stage",
+        "Conector": "USB-C",
+        "Resistência": "IP68 (teste de laboratório)"
       },
       "note": "Câmeras e recursos de gravação voltados a criadores.",
       "source": "https://support.apple.com/pt-br/125090",
@@ -241,7 +276,12 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "256 GB",
         "Câmera traseira": "48 + 48 + 48 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "iOS",
+        "Reprodução de vídeo (fabricante)": "Até 37 h (teste Apple)",
+        "Câmera frontal": "18 MP Center Stage",
+        "Conector": "USB-C",
+        "Resistência": "IP68 (teste de laboratório)"
       },
       "note": "Tela maior; confira peso e preço.",
       "source": "https://support.apple.com/pt-br/125091",
@@ -270,7 +310,9 @@
         "Taxa de atualização": "",
         "Armazenamento": "128 GB (oferta)",
         "Câmera traseira": "50 MP",
-        "Rede": "4G"
+        "Rede": "4G",
+        "Sistema": "Android",
+        "Memória RAM": "4 GB (oferta)"
       },
       "note": "Para uso básico; não oferece 5G.",
       "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
@@ -299,7 +341,8 @@
         "Taxa de atualização": "",
         "Armazenamento": "128 / 256 GB",
         "Câmera traseira": "50 MP com OIS",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android"
       },
       "note": "Tela AMOLED e câmera estabilizada; confirme a versão 5G.",
       "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
@@ -328,7 +371,8 @@
         "Taxa de atualização": "",
         "Armazenamento": "Ver versão",
         "Câmera traseira": "",
-        "Rede": ""
+        "Rede": "",
+        "Sistema": "Android"
       },
       "note": "Para mensagens, vídeo e navegação; confirme RAM física.",
       "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
@@ -357,7 +401,8 @@
         "Taxa de atualização": "",
         "Armazenamento": "Ver versão",
         "Câmera traseira": "",
-        "Rede": ""
+        "Rede": "",
+        "Sistema": "Android"
       },
       "note": "Para aplicativos cotidianos; confirme a versão no anúncio.",
       "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
@@ -386,7 +431,9 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "256 GB (oferta)",
         "Câmera traseira": "50 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android",
+        "Memória RAM": "4 GB (oferta)"
       },
       "note": "Som estéreo; 4 GB RAM física na oferta consultada.",
       "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
@@ -415,7 +462,9 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "Ver versão",
         "Câmera traseira": "",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android",
+        "Capacidade de bateria (típica)": "6.000 mAh"
       },
       "note": "Bateria 6.000 mAh, carregamento 33 W; confirme RAM.",
       "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
@@ -444,7 +493,8 @@
         "Taxa de atualização": "",
         "Armazenamento": "Ver versão",
         "Câmera traseira": "",
-        "Rede": ""
+        "Rede": "",
+        "Sistema": "Android"
       },
       "note": "Foco em autonomia e uso básico.",
       "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
@@ -473,7 +523,8 @@
         "Taxa de atualização": "",
         "Armazenamento": "Ver versão",
         "Câmera traseira": "",
-        "Rede": ""
+        "Rede": "",
+        "Sistema": "Android"
       },
       "note": "Compare configuração e garantia nacional.",
       "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
@@ -502,7 +553,8 @@
         "Taxa de atualização": "",
         "Armazenamento": "Ver versão",
         "Câmera traseira": "",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android"
       },
       "note": "Modelo intermediário; confirme a capacidade e preço.",
       "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
@@ -531,7 +583,8 @@
         "Taxa de atualização": "",
         "Armazenamento": "Ver versão",
         "Câmera traseira": "",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android"
       },
       "note": "Intermediário para uso diário; confira a capacidade.",
       "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
@@ -559,9 +612,12 @@
         "Processador": "Exynos 2100 (Brasil)",
         "Tela": "AMOLED QHD+ 6,8″",
         "Taxa de atualização": "120 Hz",
-        "Armazenamento": "Ver versão",
+        "Armazenamento": "256 / 512 GB (ficha Brasil)",
         "Câmera traseira": "108 + 12 + 10 + 10 MP; zoom 3× e 10×",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android",
+        "Capacidade de bateria (típica)": "5.000 mAh",
+        "Memória RAM": "12 / 16 GB"
       },
       "note": "Modelo de 2021; atenção ao suporte restante e à bateria em usados.",
       "source": "https://news.samsung.com/br/galaxy-s21-ultra-chega-ao-brasil-com-poderoso-conjunto-de-cameras-e-compativel-com-a-s-pen",
@@ -591,7 +647,11 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "512 GB (ficha)",
         "Câmera traseira": "200 + 12 + 10 + 10 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android",
+        "Capacidade de bateria (típica)": "5.000 mAh",
+        "Memória RAM": "12 GB (versão 512 GB)",
+        "Reprodução de vídeo (fabricante)": "Até 26 h (teste Samsung)"
       },
       "note": "Zoom óptico 3× e 10× e S Pen.",
       "source": "https://www.samsung.com/br/smartphones/galaxy-s/galaxy-s23-ultra-cream-512gb-sm-s918bzeuzto/",
@@ -621,7 +681,11 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "256 GB (ficha)",
         "Câmera traseira": "200 + 12 + 50 + 10 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android",
+        "Capacidade de bateria (típica)": "5.000 mAh",
+        "Memória RAM": "12 GB",
+        "Reprodução de vídeo (fabricante)": "Até 30 h (teste Samsung)"
       },
       "note": "S Pen e câmera telefoto de 5×.",
       "source": "https://www.samsung.com/br/smartphones/galaxy-s/galaxy-s24-ultra-titanium-gray-256gb-sm-s928bztkzto/",
@@ -651,7 +715,11 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "128 GB (ficha)",
         "Câmera traseira": "50 + 12 + 10 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android",
+        "Capacidade de bateria (típica)": "4.000 mAh",
+        "Memória RAM": "12 GB",
+        "Reprodução de vídeo (fabricante)": "Até 29 h (teste Samsung)"
       },
       "note": "Compacto e de alto desempenho.",
       "source": "https://www.samsung.com/br/smartphones/galaxy-s/galaxy-s25-blueblack-128gb-sm-s931bzkjzto/",
@@ -681,7 +749,9 @@
         "Taxa de atualização": "144 Hz",
         "Armazenamento": "512 GB",
         "Câmera traseira": "50 + 50 + 64 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android",
+        "Memória RAM": "12 GB física"
       },
       "note": "12 GB RAM física; confira garantia e versão.",
       "source": "https://www.motorola.com.br/smartphone-motorola-edge-50-ultra/p?idsku=1551",
@@ -711,7 +781,10 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "256 / 512 GB",
         "Câmera traseira": "50 + 50 + 50 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android",
+        "Capacidade de bateria (típica)": "5.240 mAh (global)",
+        "Memória RAM": "12 GB"
       },
       "note": "Versão global; confira procedência e garantia nacional.",
       "source": "https://www.mi.com/global/product/xiaomi-15/",
@@ -741,7 +814,10 @@
         "Taxa de atualização": "120 Hz",
         "Armazenamento": "256 / 512 GB",
         "Câmera traseira": "50 + 8 MP",
-        "Rede": "5G"
+        "Rede": "5G",
+        "Sistema": "Android",
+        "Capacidade de bateria (típica)": "6.000 mAh",
+        "Memória RAM": "12 GB"
       },
       "note": "Foco em desempenho; confira ROM, garantia e homologação.",
       "source": "https://www.mi.com/global/product/poco-f7-pro/specs/",

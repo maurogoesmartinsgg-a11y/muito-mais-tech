@@ -44,14 +44,14 @@ let c=document.createElement('article');c.className='tf-product';
 let b=document.createElement('div');b.className='tf-body';b.append(txt('div',p.brand,'tf-brand'),txt('h3',p.name),priceBlock(p));
 const dl=document.createElement('dl');dl.className='tf-mini-specs';for(const [key,v] of Object.entries(p.specs||{}).filter(([,v])=>v).slice(0,4)){const row=document.createElement('div');row.append(txt('dt',key),txt('dd',v));dl.append(row)}b.append(dl,txt('p',p.note,'tf-note'));
 const a=document.createElement('div');a.className='tf-card-actions';
-if(p.offer){a.append(external(p.affiliate?'Ver no Mercado Livre ↗':'Consultar oferta ↗',p.offer,'tf-buy',p.affiliate));if(p.affiliate&&p.priceSource?.includes('kabum.com.br'))a.append(external('Ver preço na loja consultada ↗',p.priceSource,'tf-source'))}
+if(p.offer){a.append(external(p.affiliate?'Ver no Mercado Livre ↗':p.offer.includes('/produto/')?'Consultar oferta ↗':'Localizar na loja ↗',p.offer,'tf-buy',p.affiliate));if(p.affiliate&&p.priceSource?.includes('kabum.com.br'))a.append(external('Ver preço na loja consultada ↗',p.priceSource,'tf-source'))}
 else a.append(external('Buscar no Mercado Livre ↗','https://lista.mercadolivre.com.br/'+encodeURIComponent(p.name),'tf-buy'));
 if(!compact){const button=txt('button',selected.has(p.id)?'✓ Selecionado':'Adicionar à comparação','tf-add');button.type='button';button.dataset.id=p.id;button.setAttribute('aria-pressed',String(selected.has(p.id)));button.addEventListener('click',()=>{if(selected.has(p.id))selected.delete(p.id);else if(selected.size<2)selected.add(p.id);else{showMessage('Você pode comparar 2 produtos. Desmarque um para alterar a seleção.');return}syncSelected()});a.append(button)}
 b.append(a);if(p.source)b.append(external('Ficha técnica / referência ↗',p.source,'tf-source'));c.append(photo(p),b);return c;
 }
 function syncSelected(){
 for(const button of list.querySelectorAll('.tf-add')){const active=selected.has(button.dataset.id);button.setAttribute('aria-pressed',String(active));button.textContent=active?'✓ Selecionado':'Adicionar à comparação'}
-compareSelected.hidden=selected.size===0;compareSelected.disabled=selected.size!==2;compareSelected.textContent='Comparar selecionados ('+selected.size+'/2)';if(selected.size!==2)compareSelected.style.opacity='.55';else compareSelected.style.opacity='1';
+compareSelected.hidden=selected.size===0;compareSelected.disabled=selected.size!==2;compareSelected.textContent='Comparar selecionados ('+selected.size+'/2)';if(selected.size!==2)compareSelected.style.opacity='.55';else compareSelected.style.opacity='1';for(const b of list.querySelectorAll('.tf-add'))b.disabled=selected.size===2&&!selected.has(b.dataset.id);
 }
 function showResults(title,summary){results.hidden=false;el('tf-results-title').textContent=title;el('tf-summary').textContent=summary;scrollTo(results)}
 function renderList(){
@@ -83,7 +83,7 @@ const ur=document.createElement('tr');let uh=txt('th','Perfil de uso');uh.scope=
 let insight='Compare os recursos que mais importam para seu uso. Performance, qualidade e autonomia não podem ser concluídas apenas pelos números da ficha técnica.';
 if(Number.isFinite(a.price)&&Number.isFinite(b.price)){const cheaper=a.price<=b.price?a:b;const gap=Math.abs(a.price-b.price);insight=(gap===0?'Os preços de referência são iguais.':cheaper.name+' aparece '+money.format(gap)+' abaixo do outro preço de referência.')+' Confira a configuração, data, condição e loja de cada oferta. '+insight}
 else insight='Não há dois preços confirmados para calcular a diferença. '+insight;
-comparison.append(txt('p',insight,'tf-compare-insight'));showResults('Comparação lado a lado',a.category+' · fichas técnicas e preços de referência');showMessage('');
+if(a.category==='Celulares')insight+=' Capacidade em mAh e horas de vídeo são métricas distintas; testes de fabricantes diferentes não são diretamente comparáveis.';comparison.append(txt('p',insight,'tf-compare-insight'));showResults('Comparação lado a lado',a.category+' · fichas técnicas e preços de referência');showMessage('');
 }
 modeButtons.forEach(b=>b.addEventListener('click',()=>changeMode(b.dataset.mode)));
 category.addEventListener('change',()=>{refreshFields();showMessage('');});

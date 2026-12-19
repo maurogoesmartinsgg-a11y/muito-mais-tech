@@ -21,12 +21,18 @@ if (is_readable($configPath)) {
             PDO::ATTR_TIMEOUT=>4,
         ]);
         unset($cfg);
-        // First request initializes a fixed, server-owned seed. No user input is used.
-        // Products can subsequently be edited in the authenticated phpMyAdmin.
+        // Versioned seed: GitHub is the source for catalog releases. 
+        // A version bump imports/updates seed IDs, never deletes DB-only rows.
+        // Changes made in phpMyAdmin persist until the next explicit catalog release.
         try {
-            $rows = $pdo->query('SELECT * FROM techfinder_products WHERE active=1 ORDER BY sort_order,id')->fetchAll();
+            $revision = (int)$pdo->query('SELECT version FROM techfinder_catalog_meta WHERE id=1')->fetchColumn();
         } catch (PDOException $e) {
             if ($e->getCode() !== '42S02') throw $e;
+            $pdo->exec('CREATE TABLE IF NOT EXISTS techfinder_catalog_meta (id TINYINT PRIMARY KEY, version INT NOT NULL DEFAULT 0) ENGINE=InnoDB');
+            $pdo->exec('INSERT IGNORE INTO techfinder_catalog_meta (id,version) VALUES (1,0)');
+            $revision = 0;
+        }
+        if ($revision < (int)$seed['version']) {
             $pdo->exec("CREATE TABLE IF NOT EXISTS techfinder_products (
                 id VARCHAR(140) PRIMARY KEY, category VARCHAR(80) NOT NULL, name VARCHAR(255) NOT NULL,
                 brand VARCHAR(100) NOT NULL, image VARCHAR(512) NOT NULL, image_kind VARCHAR(100) NOT NULL,
@@ -40,9 +46,11 @@ if (is_readable($configPath)) {
             ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
             $pdo->beginTransaction();
             try {
-                $insert=$pdo->prepare("INSERT IGNORE INTO techfinder_products
+                $lockedVersion=(int)$pdo->query('SELECT version FROM techfinder_catalog_meta WHERE id=1 FOR UPDATE')->fetchColumn();
+                if ($lockedVersion < (int)$seed['version']) {
+                $insert=$pdo->prepare("INSERT INTO techfinder_products
                     (id,category,name,brand,image,image_kind,uses_json,specs_json,note,source_url,offer_url,affiliate,price,price_source,price_date,condition_label,estimate_min,estimate_max,estimate_label,sort_order)
-                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)");
+                    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE category=VALUES(category),name=VALUES(name),brand=VALUES(brand),image=VALUES(image),image_kind=VALUES(image_kind),uses_json=VALUES(uses_json),specs_json=VALUES(specs_json),note=VALUES(note),source_url=VALUES(source_url),offer_url=VALUES(offer_url),affiliate=VALUES(affiliate),price=VALUES(price),price_source=VALUES(price_source),price_date=VALUES(price_date),condition_label=VALUES(condition_label),estimate_min=VALUES(estimate_min),estimate_max=VALUES(estimate_max),estimate_label=VALUES(estimate_label),sort_order=VALUES(sort_order)");
                 foreach ($seed['products'] as $i=>$p) {
                     $insert->execute([
                         $p['id'],$p['category'],$p['name'],$p['brand'],$p['image'],$p['imageKind'],
@@ -52,13 +60,16 @@ if (is_readable($configPath)) {
                         $p['estimate']['label']??'', $i
                     ]);
                 }
+                $update=$pdo->prepare('UPDATE techfinder_catalog_meta SET version=? WHERE id=1');
+                $update->execute([(int)$seed['version']]);
+                }
                 $pdo->commit();
             } catch(Throwable $e) {
                 if ($pdo->inTransaction()) $pdo->rollBack();
                 throw $e;
             }
-            $rows=$pdo->query('SELECT * FROM techfinder_products WHERE active=1 ORDER BY sort_order,id')->fetchAll();
         }
+        $rows=$pdo->query('SELECT * FROM techfinder_products WHERE active=1 ORDER BY sort_order,id')->fetchAll();
         if ($rows) {
             $products=[];
             foreach($rows as $r){
