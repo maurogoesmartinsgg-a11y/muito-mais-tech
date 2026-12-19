@@ -1,0 +1,1852 @@
+{
+  "version": 1,
+  "updated": "2026-12-19",
+  "categories": [
+    "Celulares",
+    "Notebooks",
+    "Placas de vídeo",
+    "Processadores",
+    "Monitores",
+    "Smart TVs",
+    "Mouses",
+    "Teclados",
+    "SSDs",
+    "Memórias RAM",
+    "Placas-mãe",
+    "Fontes"
+  ],
+  "products": [
+    {
+      "id": "iphone-16e",
+      "category": "Celulares",
+      "name": "iPhone 16e",
+      "brand": "Apple",
+      "image": "/imagens/iphone-2027-16e.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "A18",
+        "Tela": "OLED 6,1″",
+        "Taxa de atualização": "60 Hz",
+        "Armazenamento": "128 GB",
+        "Câmera traseira": "48 MP",
+        "Rede": "5G"
+      },
+      "note": "Econômico dentro da linha Apple; sem MagSafe e ultra-angular.",
+      "source": "https://support.apple.com/pt-br/122208",
+      "offer": "https://meli.la/1xjypvu",
+      "affiliate": true,
+      "price": 3157,
+      "priceSource": "https://muitomaistech.com/iphone-16-ou-17-qual-comprar-2027/",
+      "priceDate": "2026-12-18",
+      "condition": "128 GB · Pix",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "iphone-16",
+      "category": "Celulares",
+      "name": "iPhone 16",
+      "brand": "Apple",
+      "image": "/imagens/iphone-2027-16.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Fotos e vídeos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "A18",
+        "Tela": "OLED 6,1″",
+        "Taxa de atualização": "60 Hz",
+        "Armazenamento": "256 GB",
+        "Câmera traseira": "48 + 12 MP",
+        "Rede": "5G"
+      },
+      "note": "Duas câmeras e MagSafe; tela de 60 Hz.",
+      "source": "https://support.apple.com/pt-br/121029",
+      "offer": "https://meli.la/2XUjyme",
+      "affiliate": true,
+      "price": 5319,
+      "priceSource": "https://muitomaistech.com/iphone-16-ou-17-qual-comprar-2027/",
+      "priceDate": "2026-12-18",
+      "condition": "256 GB · Pix",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "iphone-16-pro",
+      "category": "Celulares",
+      "name": "iPhone 16 Pro",
+      "brand": "Apple",
+      "image": "/imagens/iphone-2027-16-pro.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Fotos e vídeos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "A18 Pro",
+        "Tela": "OLED 6,3″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "128 GB",
+        "Câmera traseira": "48 + 48 + 12 MP · zoom 5×",
+        "Rede": "5G"
+      },
+      "note": "Caixa aberta: confira saúde da bateria e garantia.",
+      "source": "https://support.apple.com/pt-br/121031",
+      "offer": "https://meli.la/1EVMn4n",
+      "affiliate": true,
+      "price": 5628,
+      "priceSource": "https://muitomaistech.com/iphone-16-ou-17-qual-comprar-2027/",
+      "priceDate": "2026-12-18",
+      "condition": "128 GB · caixa aberta",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "iphone-16-pro-max",
+      "category": "Celulares",
+      "name": "iPhone 16 Pro Max",
+      "brand": "Apple",
+      "image": "/imagens/iphone-2027-16-pro-max.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Processador": "A18 Pro",
+        "Tela": "OLED 6,9″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "256 GB",
+        "Câmera traseira": "48 + 48 + 12 MP · zoom 5×",
+        "Rede": "5G"
+      },
+      "note": "Tela ampla; oferta de caixa aberta.",
+      "source": "https://support.apple.com/pt-br/121032",
+      "offer": "https://meli.la/1WHmboh",
+      "affiliate": true,
+      "price": 6449,
+      "priceSource": "https://muitomaistech.com/iphone-16-ou-17-qual-comprar-2027/",
+      "priceDate": "2026-12-18",
+      "condition": "256 GB · caixa aberta",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "iphone-17",
+      "category": "Celulares",
+      "name": "iPhone 17",
+      "brand": "Apple",
+      "image": "/imagens/iphone-2027-17.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Fotos e vídeos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "A19",
+        "Tela": "OLED 6,3″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "256 GB",
+        "Câmera traseira": "48 + 48 MP",
+        "Rede": "5G"
+      },
+      "note": "Tela de até 120 Hz; sem teleobjetiva dedicada.",
+      "source": "https://support.apple.com/pt-br/125089",
+      "offer": "https://meli.la/2u5Pzot",
+      "affiliate": true,
+      "price": 5828,
+      "priceSource": "https://muitomaistech.com/iphone-16-ou-17-qual-comprar-2027/",
+      "priceDate": "2026-12-18",
+      "condition": "256 GB · Pix",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "iphone-air",
+      "category": "Celulares",
+      "name": "iPhone Air",
+      "brand": "Apple",
+      "image": "/imagens/iphone-2027-air.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "A19 Pro",
+        "Tela": "OLED 6,5″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "512 GB",
+        "Câmera traseira": "48 MP",
+        "Rede": "5G"
+      },
+      "note": "Somente eSIM; câmera traseira única.",
+      "source": "https://support.apple.com/pt-br/125092",
+      "offer": "https://meli.la/1xqQS8U",
+      "affiliate": true,
+      "price": 5669,
+      "priceSource": "https://muitomaistech.com/iphone-16-ou-17-qual-comprar-2027/",
+      "priceDate": "2026-12-18",
+      "condition": "512 GB · Pix",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "iphone-17-pro",
+      "category": "Celulares",
+      "name": "iPhone 17 Pro",
+      "brand": "Apple",
+      "image": "/imagens/iphone-2027-17-pro.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Fotos e vídeos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "A19 Pro",
+        "Tela": "OLED 6,3″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "512 GB",
+        "Câmera traseira": "48 + 48 + 48 MP",
+        "Rede": "5G"
+      },
+      "note": "Câmeras e recursos de gravação voltados a criadores.",
+      "source": "https://support.apple.com/pt-br/125090",
+      "offer": "https://meli.la/149nVhc",
+      "affiliate": true,
+      "price": 9809,
+      "priceSource": "https://muitomaistech.com/iphone-16-ou-17-qual-comprar-2027/",
+      "priceDate": "2026-12-18",
+      "condition": "512 GB · Pix",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "iphone-17-pro-max",
+      "category": "Celulares",
+      "name": "iPhone 17 Pro Max",
+      "brand": "Apple",
+      "image": "/imagens/iphone-2027-17-pro-max.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Processador": "A19 Pro",
+        "Tela": "OLED 6,9″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "256 GB",
+        "Câmera traseira": "48 + 48 + 48 MP",
+        "Rede": "5G"
+      },
+      "note": "Tela maior; confira peso e preço.",
+      "source": "https://support.apple.com/pt-br/125091",
+      "offer": "https://meli.la/2ggU9aE",
+      "affiliate": true,
+      "price": 9815,
+      "priceSource": "https://muitomaistech.com/iphone-16-ou-17-qual-comprar-2027/",
+      "priceDate": "2026-12-18",
+      "condition": "256 GB · Pix",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "samsung-galaxy-a07-4g",
+      "category": "Celulares",
+      "name": "Samsung Galaxy A07 4G",
+      "brand": "Samsung",
+      "image": "/imagens/galaxy-a07.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "",
+        "Tela": "6,7″",
+        "Taxa de atualização": "",
+        "Armazenamento": "128 GB (oferta)",
+        "Câmera traseira": "50 MP",
+        "Rede": "4G"
+      },
+      "note": "Para uso básico; não oferece 5G.",
+      "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
+      "offer": "https://meli.la/12wco2G",
+      "affiliate": true,
+      "price": 807.9,
+      "priceSource": "https://www.kabum.com.br/busca/samsung",
+      "priceDate": "2026-12-19",
+      "condition": "128 GB / 4 GB RAM · Pix (KaBuM) · oferta em outra loja",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "samsung-galaxy-a17-5g",
+      "category": "Celulares",
+      "name": "Samsung Galaxy A17 5G",
+      "brand": "Samsung",
+      "image": "/imagens/galaxy-a17.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "",
+        "Tela": "Super AMOLED 6,7″",
+        "Taxa de atualização": "",
+        "Armazenamento": "128 / 256 GB",
+        "Câmera traseira": "50 MP com OIS",
+        "Rede": "5G"
+      },
+      "note": "Tela AMOLED e câmera estabilizada; confirme a versão 5G.",
+      "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
+      "offer": "https://meli.la/2JSLqep",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "motorola-moto-g06",
+      "category": "Celulares",
+      "name": "Motorola Moto G06",
+      "brand": "Motorola",
+      "image": "/imagens/moto-g06.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "",
+        "Tela": "",
+        "Taxa de atualização": "",
+        "Armazenamento": "Ver versão",
+        "Câmera traseira": "",
+        "Rede": ""
+      },
+      "note": "Para mensagens, vídeo e navegação; confirme RAM física.",
+      "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
+      "offer": "https://meli.la/2fgKXvo",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "motorola-moto-g17",
+      "category": "Celulares",
+      "name": "Motorola Moto G17",
+      "brand": "Motorola",
+      "image": "/imagens/moto-g17.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "",
+        "Tela": "",
+        "Taxa de atualização": "",
+        "Armazenamento": "Ver versão",
+        "Câmera traseira": "",
+        "Rede": ""
+      },
+      "note": "Para aplicativos cotidianos; confirme a versão no anúncio.",
+      "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
+      "offer": "https://meli.la/2LHN49Z",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "motorola-moto-g35-5g",
+      "category": "Celulares",
+      "name": "Motorola Moto G35 5G",
+      "brand": "Motorola",
+      "image": "/imagens/moto-g35.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "",
+        "Tela": "6,72″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "256 GB (oferta)",
+        "Câmera traseira": "50 MP",
+        "Rede": "5G"
+      },
+      "note": "Som estéreo; 4 GB RAM física na oferta consultada.",
+      "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
+      "offer": "https://meli.la/2KBWPFK",
+      "affiliate": true,
+      "price": 1225.64,
+      "priceSource": "https://www.kabum.com.br/produto/662346/smartphone-motorola-moto-g35-5g-256gb-coral-12gb-ram-boost-camera-50-mp-selfie-16mp-e-tela-6-7-android-14",
+      "priceDate": "2026-12-19",
+      "condition": "256 GB / 4 GB RAM · Pix (KaBuM) · oferta em outra loja",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "xiaomi-redmi-15c-5g",
+      "category": "Celulares",
+      "name": "Xiaomi Redmi 15C 5G",
+      "brand": "Xiaomi",
+      "image": "/imagens/redmi-15c.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "",
+        "Tela": "HD+",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "Ver versão",
+        "Câmera traseira": "",
+        "Rede": "5G"
+      },
+      "note": "Bateria 6.000 mAh, carregamento 33 W; confirme RAM.",
+      "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
+      "offer": "https://meli.la/22QrwXw",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "xiaomi-poco-c85",
+      "category": "Celulares",
+      "name": "Xiaomi POCO C85",
+      "brand": "POCO",
+      "image": "/imagens/poco-c85.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "",
+        "Tela": "Tela ampla",
+        "Taxa de atualização": "",
+        "Armazenamento": "Ver versão",
+        "Câmera traseira": "",
+        "Rede": ""
+      },
+      "note": "Foco em autonomia e uso básico.",
+      "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
+      "offer": "https://meli.la/2gSm8qg",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "realme-c73",
+      "category": "Celulares",
+      "name": "realme C73",
+      "brand": "realme",
+      "image": "/imagens/realme-c73.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "",
+        "Tela": "",
+        "Taxa de atualização": "",
+        "Armazenamento": "Ver versão",
+        "Câmera traseira": "",
+        "Rede": ""
+      },
+      "note": "Compare configuração e garantia nacional.",
+      "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
+      "offer": "https://meli.la/23bXWay",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "motorola-moto-g86-5g",
+      "category": "Celulares",
+      "name": "Motorola Moto G86 5G",
+      "brand": "Motorola",
+      "image": "/imagens/moto-g86.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "",
+        "Tela": "",
+        "Taxa de atualização": "",
+        "Armazenamento": "Ver versão",
+        "Câmera traseira": "",
+        "Rede": "5G"
+      },
+      "note": "Modelo intermediário; confirme a capacidade e preço.",
+      "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
+      "offer": "https://meli.la/1jPzd1o",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "samsung-galaxy-a36-5g",
+      "category": "Celulares",
+      "name": "Samsung Galaxy A36 5G",
+      "brand": "Samsung",
+      "image": "/imagens/galaxy-a36.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "",
+        "Tela": "",
+        "Taxa de atualização": "",
+        "Armazenamento": "Ver versão",
+        "Câmera traseira": "",
+        "Rede": "5G"
+      },
+      "note": "Intermediário para uso diário; confira a capacidade.",
+      "source": "https://muitomaistech.com/celulares-bons-e-baratos-2026/",
+      "offer": "https://meli.la/2ak5uAc",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "samsung-galaxy-s21-ultra-5g",
+      "category": "Celulares",
+      "name": "Samsung Galaxy S21 Ultra 5G",
+      "brand": "Samsung",
+      "image": "/imagens/celulares.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Processador": "Exynos 2100 (Brasil)",
+        "Tela": "AMOLED QHD+ 6,8″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "Ver versão",
+        "Câmera traseira": "108 + 12 + 10 + 10 MP; zoom 3× e 10×",
+        "Rede": "5G"
+      },
+      "note": "Modelo de 2021; atenção ao suporte restante e à bateria em usados.",
+      "source": "https://news.samsung.com/br/galaxy-s21-ultra-chega-ao-brasil-com-poderoso-conjunto-de-cameras-e-compativel-com-a-s-pen",
+      "offer": "",
+      "affiliate": false,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "samsung-galaxy-s23-ultra-5g",
+      "category": "Celulares",
+      "name": "Samsung Galaxy S23 Ultra 5G",
+      "brand": "Samsung",
+      "image": "/imagens/celulares.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Processador": "Snapdragon 8 Gen 2 for Galaxy",
+        "Tela": "AMOLED QHD+ 6,8″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "512 GB (ficha)",
+        "Câmera traseira": "200 + 12 + 10 + 10 MP",
+        "Rede": "5G"
+      },
+      "note": "Zoom óptico 3× e 10× e S Pen.",
+      "source": "https://www.samsung.com/br/smartphones/galaxy-s/galaxy-s23-ultra-cream-512gb-sm-s918bzeuzto/",
+      "offer": "",
+      "affiliate": false,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "samsung-galaxy-s24-ultra",
+      "category": "Celulares",
+      "name": "Samsung Galaxy S24 Ultra",
+      "brand": "Samsung",
+      "image": "/imagens/celulares.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Processador": "Snapdragon 8 Gen 3 for Galaxy",
+        "Tela": "AMOLED QHD+ 6,8″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "256 GB (ficha)",
+        "Câmera traseira": "200 + 12 + 50 + 10 MP",
+        "Rede": "5G"
+      },
+      "note": "S Pen e câmera telefoto de 5×.",
+      "source": "https://www.samsung.com/br/smartphones/galaxy-s/galaxy-s24-ultra-titanium-gray-256gb-sm-s928bztkzto/",
+      "offer": "",
+      "affiliate": false,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "samsung-galaxy-s25",
+      "category": "Celulares",
+      "name": "Samsung Galaxy S25",
+      "brand": "Samsung",
+      "image": "/imagens/celulares.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Processador": "Snapdragon 8 Elite for Galaxy",
+        "Tela": "AMOLED FHD+ 6,2″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "128 GB (ficha)",
+        "Câmera traseira": "50 + 12 + 10 MP",
+        "Rede": "5G"
+      },
+      "note": "Compacto e de alto desempenho.",
+      "source": "https://www.samsung.com/br/smartphones/galaxy-s/galaxy-s25-blueblack-128gb-sm-s931bzkjzto/",
+      "offer": "",
+      "affiliate": false,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "motorola-edge-50-ultra",
+      "category": "Celulares",
+      "name": "Motorola Edge 50 Ultra",
+      "brand": "Motorola",
+      "image": "/imagens/celulares.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Processador": "Snapdragon 8s Gen 3",
+        "Tela": "pOLED 6,7″",
+        "Taxa de atualização": "144 Hz",
+        "Armazenamento": "512 GB",
+        "Câmera traseira": "50 + 50 + 64 MP",
+        "Rede": "5G"
+      },
+      "note": "12 GB RAM física; confira garantia e versão.",
+      "source": "https://www.motorola.com.br/smartphone-motorola-edge-50-ultra/p?idsku=1551",
+      "offer": "",
+      "affiliate": false,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "xiaomi-15",
+      "category": "Celulares",
+      "name": "Xiaomi 15",
+      "brand": "Xiaomi",
+      "image": "/imagens/celulares.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Processador": "Snapdragon 8 Elite",
+        "Tela": "AMOLED 6,36″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "256 / 512 GB",
+        "Câmera traseira": "50 + 50 + 50 MP",
+        "Rede": "5G"
+      },
+      "note": "Versão global; confira procedência e garantia nacional.",
+      "source": "https://www.mi.com/global/product/xiaomi-15/",
+      "offer": "",
+      "affiliate": false,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "poco-f7-pro",
+      "category": "Celulares",
+      "name": "POCO F7 Pro",
+      "brand": "POCO",
+      "image": "/imagens/celulares.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Processador": "Snapdragon 8 Gen 3",
+        "Tela": "AMOLED 6,67″",
+        "Taxa de atualização": "120 Hz",
+        "Armazenamento": "256 / 512 GB",
+        "Câmera traseira": "50 + 8 MP",
+        "Rede": "5G"
+      },
+      "note": "Foco em desempenho; confira ROM, garantia e homologação.",
+      "source": "https://www.mi.com/global/product/poco-f7-pro/specs/",
+      "offer": "",
+      "affiliate": false,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "acer-nitro-v15-rtx-4050",
+      "category": "Notebooks",
+      "name": "Acer Nitro V15 RTX 4050",
+      "brand": "Acer",
+      "image": "/imagens/nitro-v15.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Fotos e vídeos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "Core i7-13620H",
+        "Gráficos": "GeForce RTX 4050 6 GB",
+        "Tela": "15,6″ FHD até 165 Hz",
+        "Memória RAM": "8 GB DDR5 (ANV15-52-778T)",
+        "Armazenamento": "512 GB NVMe"
+      },
+      "note": "Versão gamer; memória e sistema variam por SKU.",
+      "source": "https://muitomaistech.com/notebooks-custo-beneficio/",
+      "offer": "https://meli.la/11v1cu2",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "estimate": {
+        "min": 6200,
+        "max": 7500,
+        "label": "Faixa editorial anterior, não é cotação atual"
+      },
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "lenovo-loq-15irx9-rtx-3050",
+      "category": "Notebooks",
+      "name": "Lenovo LOQ 15IRX9 RTX 3050",
+      "brand": "Lenovo",
+      "image": "/imagens/loq-15irx9.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "Core i5-13450HX (83KHS00200)",
+        "Gráficos": "RTX 3050",
+        "Tela": "15,6″ Full HD 144 Hz (SKU consultado)",
+        "Memória RAM": "16 GB (ver SKU)",
+        "Armazenamento": "512 GB SSD (SKU consultado)"
+      },
+      "note": "Confirme CPU, TGP e RAM da versão.",
+      "source": "https://muitomaistech.com/notebooks-custo-beneficio/",
+      "offer": "https://meli.la/1nXzqtT",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "estimate": {
+        "min": 5200,
+        "max": 5800,
+        "label": "Faixa editorial anterior, não é cotação atual"
+      },
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "samsung-galaxy-book4-core-i5",
+      "category": "Notebooks",
+      "name": "Samsung Galaxy Book4 Core i5",
+      "brand": "Samsung",
+      "image": "/imagens/galaxy-book4.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "Core i5 (ver SKU)",
+        "Gráficos": "Intel integrada",
+        "Tela": "15,6″ Full HD",
+        "Memória RAM": "LPDDR4x (ver SKU)",
+        "Armazenamento": "NVMe"
+      },
+      "note": "RAM integrada; bom para mobilidade.",
+      "source": "https://muitomaistech.com/notebooks-custo-beneficio/",
+      "offer": "https://meli.la/21ZPvbn",
+      "affiliate": true,
+      "price": 6368,
+      "priceSource": "https://www.kabum.com.br/busca/samsung-book-core-i5",
+      "priceDate": "2026-12-19",
+      "condition": "8 GB / 256 GB · Pix (outra loja)",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "asus-vivobook-15-core-i5",
+      "category": "Notebooks",
+      "name": "ASUS Vivobook 15 Core i5",
+      "brand": "ASUS",
+      "image": "/imagens/vivobook-15.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "Core i5 (ver SKU)",
+        "Gráficos": "Intel integrada",
+        "Tela": "15,6″ Full HD",
+        "Memória RAM": "8/16 GB (ver SKU)",
+        "Armazenamento": "NVMe"
+      },
+      "note": "Confirme geração e possibilidade de expansão.",
+      "source": "https://muitomaistech.com/notebooks-custo-beneficio/",
+      "offer": "https://meli.la/1Cwg76e",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "estimate": {
+        "min": 3100,
+        "max": 3500,
+        "label": "Faixa editorial anterior, não é cotação atual"
+      },
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "acer-aspire-go-15-core-i3",
+      "category": "Notebooks",
+      "name": "Acer Aspire Go 15 Core i3",
+      "brand": "Acer",
+      "image": "/imagens/aspire-go-15.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Processador": "Core i3-1215U",
+        "Gráficos": "Intel UHD",
+        "Tela": "15,3″ WUXGA IPS (SKU consultado)",
+        "Memória RAM": "8 GB DDR5 (ver SKU)",
+        "Armazenamento": "256 GB NVMe"
+      },
+      "note": "Opção para documentos e estudo; confirme configuração.",
+      "source": "https://muitomaistech.com/notebooks-custo-beneficio/",
+      "offer": "https://meli.la/1xn6DUW",
+      "affiliate": true,
+      "price": 3239.99,
+      "priceSource": "https://www.kabum.com.br/produto/1022868/notebook-acer-aspire-go-15-i3-1215u-ram-8gb-ssd-256gb-windows-11-home-15-3-wuxga-ag15-51p-34kt",
+      "priceDate": "2026-12-19",
+      "condition": "8 GB / 256 GB · Windows 11 · Pix (outra loja)",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "soyo-radeon-rx-580-8-gb",
+      "category": "Placas de vídeo",
+      "name": "SOYO Radeon RX 580 8 GB",
+      "brand": "SOYO",
+      "image": "/imagens/minecraft-soyo-rx580.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Memória": "8 GB GDDR5",
+        "Barramento": "256 bits (anunciado)",
+        "Arquitetura": "Polaris"
+      },
+      "note": "Geração anterior: confirme variante, condição, fonte e garantia.",
+      "source": "https://muitomaistech.com/aumentar-fps-minecraft-pc-fraco/",
+      "offer": "https://meli.la/2BjCFoo",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "asus-dual-rtx-5060-ti-oc-16-gb",
+      "category": "Placas de vídeo",
+      "name": "ASUS Dual RTX 5060 Ti OC 16 GB",
+      "brand": "ASUS",
+      "image": "/imagens/minecraft-rtx5060ti.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Memória": "16 GB GDDR7",
+        "Barramento": "128 bits",
+        "Arquitetura": "Blackwell"
+      },
+      "note": "Avalie fonte e espaço; não é necessária para Minecraft básico.",
+      "source": "https://muitomaistech.com/aumentar-fps-minecraft-pc-fraco/",
+      "offer": "https://meli.la/1s2GE8E",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "asrock-radeon-rx-7600-challenger-pro-oc",
+      "category": "Placas de vídeo",
+      "name": "ASRock Radeon RX 7600 Challenger Pro OC",
+      "brand": "ASRock",
+      "image": "/imagens/minecraft-soyo-rx580.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Memória": "8 GB GDDR6",
+        "Barramento": "128 bits",
+        "Arquitetura": "RDNA 3"
+      },
+      "note": "Confira consumo, gabinete e preço de alternativas.",
+      "source": "https://www.kabum.com.br/produto/907814/placa-de-video-asrock-rx-7600-challenger-pro-oc-amd-radeon-8gb-gddr6-triple-fan-90-ga62zz-00uanf",
+      "offer": "https://www.kabum.com.br/produto/907814/placa-de-video-asrock-rx-7600-challenger-pro-oc-amd-radeon-8gb-gddr6-triple-fan-90-ga62zz-00uanf",
+      "affiliate": false,
+      "price": 2999.99,
+      "priceSource": "https://www.kabum.com.br/produto/907814/placa-de-video-asrock-rx-7600-challenger-pro-oc-amd-radeon-8gb-gddr6-triple-fan-90-ga62zz-00uanf",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "zotac-rtx-5060-twin-edge-oc",
+      "category": "Placas de vídeo",
+      "name": "Zotac RTX 5060 Twin Edge OC",
+      "brand": "Zotac",
+      "image": "/imagens/minecraft-rtx5060ti.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Memória": "8 GB GDDR7",
+        "Barramento": "128 bits",
+        "Arquitetura": "Blackwell"
+      },
+      "note": "Confira capacidade de VRAM, espaço e fonte.",
+      "source": "https://www.kabum.com.br/busca/Placa-de-Video-NVIDIA-GeForce-RTX-5060",
+      "offer": "https://www.kabum.com.br/busca/Placa-de-Video-NVIDIA-GeForce-RTX-5060",
+      "affiliate": false,
+      "price": 3799.99,
+      "priceSource": "https://www.kabum.com.br/busca/Placa-de-Video-NVIDIA-GeForce-RTX-5060",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "amd-ryzen-5-4600g",
+      "category": "Processadores",
+      "name": "AMD Ryzen 5 4600G",
+      "brand": "AMD",
+      "image": "/imagens/ryzen-5-4600g.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho",
+        "Jogos"
+      ],
+      "specs": {
+        "Núcleos / threads": "6 / 12",
+        "Soquete": "AM4",
+        "Gráficos integrados": "Radeon",
+        "Memória": "DDR4"
+      },
+      "note": "O link vende kit; não é cotação isolada do processador.",
+      "source": "https://muitomaistech.com/pc-gamer-barato-2027/",
+      "offer": "https://meli.la/1bMjQHp",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "intel-core-i5-12400f",
+      "category": "Processadores",
+      "name": "Intel Core i5-12400F",
+      "brand": "Intel",
+      "image": "/imagens/ryzen-5-4600g.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Núcleos / threads": "6 / 12",
+        "Soquete": "LGA1700",
+        "Gráficos integrados": "Não",
+        "Memória": "DDR4 ou DDR5 (placa-mãe)",
+        "Turbo": "4,4 GHz"
+      },
+      "note": "Requer GPU dedicada e placa-mãe compatível.",
+      "source": "https://www.kabum.com.br/produto/283718/processador-intel-core-i5-12400f-2-5ghz-4-4ghz-max-turbo-cache-18mb-6-nucleos-12-threads-lga-1700-sem-video-integrado-bx8071512400f",
+      "offer": "https://www.kabum.com.br/produto/283718/processador-intel-core-i5-12400f-2-5ghz-4-4ghz-max-turbo-cache-18mb-6-nucleos-12-threads-lga-1700-sem-video-integrado-bx8071512400f",
+      "affiliate": false,
+      "price": 899.99,
+      "priceSource": "https://www.kabum.com.br/produto/283718/processador-intel-core-i5-12400f-2-5ghz-4-4ghz-max-turbo-cache-18mb-6-nucleos-12-threads-lga-1700-sem-video-integrado-bx8071512400f",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "amd-ryzen-5-7600",
+      "category": "Processadores",
+      "name": "AMD Ryzen 5 7600",
+      "brand": "AMD",
+      "image": "/imagens/ryzen-5-4600g.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Núcleos / threads": "6 / 12",
+        "Soquete": "AM5",
+        "Gráficos integrados": "Radeon básica",
+        "Memória": "DDR5",
+        "Turbo": "5,1 GHz"
+      },
+      "note": "Requer placa AM5 e DDR5; gráficos integrados não substituem GPU gamer.",
+      "source": "https://www.kabum.com.br/produto/405799/processador-amd-ryzen-5-7600-3-8ghz-5-1ghz-max-turbo-cache-38mb-6-nucleos-12-threads-am5-com-video-integrado-100-100001015box",
+      "offer": "https://www.kabum.com.br/produto/405799/processador-amd-ryzen-5-7600-3-8ghz-5-1ghz-max-turbo-cache-38mb-6-nucleos-12-threads-am5-com-video-integrado-100-100001015box",
+      "affiliate": false,
+      "price": 1657.95,
+      "priceSource": "https://www.kabum.com.br/produto/405799/processador-amd-ryzen-5-7600-3-8ghz-5-1ghz-max-turbo-cache-38mb-6-nucleos-12-threads-am5-com-video-integrado-100-100001015box",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "lg-24ms500-b",
+      "category": "Monitores",
+      "name": "LG 24MS500-B",
+      "brand": "LG",
+      "image": "/imagens/monitor.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Tela": "24″ IPS",
+        "Resolução": "Full HD",
+        "Taxa de atualização": "100 Hz",
+        "Conexões": "HDMI"
+      },
+      "note": "Para trabalho e jogos casuais.",
+      "source": "https://www.kabum.com.br/produto/644868/monitor-gamer-lg-24-full-hd-100hz-ips-5ms-hdmi-ajuste-de-inclinacao-preto-24ms500-b",
+      "offer": "https://www.kabum.com.br/produto/644868/monitor-gamer-lg-24-full-hd-100hz-ips-5ms-hdmi-ajuste-de-inclinacao-preto-24ms500-b",
+      "affiliate": false,
+      "price": 529.9,
+      "priceSource": "https://www.kabum.com.br/produto/644868/monitor-gamer-lg-24-full-hd-100hz-ips-5ms-hdmi-ajuste-de-inclinacao-preto-24ms500-b",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "samsung-odyssey-g5-27-165-hz",
+      "category": "Monitores",
+      "name": "Samsung Odyssey G5 27″ 165 Hz",
+      "brand": "Samsung",
+      "image": "/imagens/monitor.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Fotos e vídeos"
+      ],
+      "specs": {
+        "Tela": "27″ VA curva",
+        "Resolução": "QHD",
+        "Taxa de atualização": "165 Hz",
+        "Conexões": "HDMI / DP"
+      },
+      "note": "Confira o modelo exato, painel e suporte de resolução da GPU.",
+      "source": "https://www.kabum.com.br/produto/715967/monitor-gamer-samsung-odyssey-g5-27-qhd-165hz-1ms-freesync-hdmi-dp-preto",
+      "offer": "https://www.kabum.com.br/produto/715967/monitor-gamer-samsung-odyssey-g5-27-qhd-165hz-1ms-freesync-hdmi-dp-preto",
+      "affiliate": false,
+      "price": 1059.9,
+      "priceSource": "https://www.kabum.com.br/produto/715967/monitor-gamer-samsung-odyssey-g5-27-qhd-165hz-1ms-freesync-hdmi-dp-preto",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "aoc-24g4-p",
+      "category": "Monitores",
+      "name": "AOC 24G4/P",
+      "brand": "AOC",
+      "image": "/imagens/monitor.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Tela": "24″ IPS",
+        "Resolução": "Full HD",
+        "Taxa de atualização": "180 Hz",
+        "Conexões": "HDMI / DP"
+      },
+      "note": "Taxa alta para jogos; confira preço.",
+      "source": "https://www.kabum.com.br/produto/659038/monitor-gamer-aoc-24-full-hd-180hz-0-5ms-ips-displayport-e-hdmi-altura-ajustavel-preto-24g4-p",
+      "offer": "https://www.kabum.com.br/produto/659038/monitor-gamer-aoc-24-full-hd-180hz-0-5ms-ips-displayport-e-hdmi-altura-ajustavel-preto-24g4-p",
+      "affiliate": false,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "lg-nanocell-43nu850bpsa",
+      "category": "Smart TVs",
+      "name": "LG NanoCell 43NU850BPSA",
+      "brand": "LG",
+      "image": "/tech-finder/tv.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Filmes e séries"
+      ],
+      "specs": {
+        "Tela": "43″ LED NanoCell",
+        "Resolução": "4K UHD",
+        "Rede": "Wi-Fi"
+      },
+      "note": "Verifique aplicativos, conexões e garantia.",
+      "source": "https://www.kabum.com.br/busca/smart-tv-4k-samsung-50",
+      "offer": "https://www.kabum.com.br/busca/smart-tv-4k-samsung-50",
+      "affiliate": false,
+      "price": 1965.55,
+      "priceSource": "https://www.kabum.com.br/busca/smart-tv-4k-samsung-50",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "philips-50pug7300-78",
+      "category": "Smart TVs",
+      "name": "Philips 50PUG7300/78",
+      "brand": "Philips",
+      "image": "/tech-finder/tv.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Filmes e séries"
+      ],
+      "specs": {
+        "Tela": "50″ LED",
+        "Resolução": "4K UHD",
+        "Sistema": "Titan OS",
+        "Rede": "Wi-Fi"
+      },
+      "note": "Confira os aplicativos que utiliza.",
+      "source": "https://www.kabum.com.br/busca/smart-tv-4k-samsung-50",
+      "offer": "https://www.kabum.com.br/busca/smart-tv-4k-samsung-50",
+      "affiliate": false,
+      "price": 2086.79,
+      "priceSource": "https://www.kabum.com.br/busca/smart-tv-4k-samsung-50",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "tcl-55c6k",
+      "category": "Smart TVs",
+      "name": "TCL 55C6K",
+      "brand": "TCL",
+      "image": "/tech-finder/tv.webp",
+      "illustration": true,
+      "uses": [
+        "Filmes e séries",
+        "Jogos"
+      ],
+      "specs": {
+        "Tela": "55″ Mini LED",
+        "Resolução": "4K UHD",
+        "Taxa de atualização": "120 Hz (anunciado)",
+        "Sistema": "Google TV"
+      },
+      "note": "Confirme modo 120 Hz e portas HDMI para console.",
+      "source": "https://www.kabum.com.br/busca/smart-tv-4k-samsung-50",
+      "offer": "https://www.kabum.com.br/busca/smart-tv-4k-samsung-50",
+      "affiliate": false,
+      "price": 4349,
+      "priceSource": "https://www.kabum.com.br/busca/smart-tv-4k-samsung-50",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "logitech-m90",
+      "category": "Mouses",
+      "name": "Logitech M90",
+      "brand": "Logitech",
+      "image": "/imagens/teclado-mouse.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Conexão": "USB com fio",
+        "Sensor": "Óptico",
+        "Formato": "Ambidestro"
+      },
+      "note": "Mouse básico para produtividade.",
+      "source": "https://www.kabum.com.br/busca/logitechg",
+      "offer": "https://www.kabum.com.br/busca/logitechg",
+      "affiliate": false,
+      "price": 32.99,
+      "priceSource": "https://www.kabum.com.br/busca/logitechg",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "logitech-m170",
+      "category": "Mouses",
+      "name": "Logitech M170",
+      "brand": "Logitech",
+      "image": "/imagens/teclado-mouse.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Conexão": "USB 2,4 GHz sem fio",
+        "Formato": "Ambidestro compacto",
+        "Alimentação": "Pilha"
+      },
+      "note": "Confira receptor incluso.",
+      "source": "https://www.kabum.com.br/busca/logitechg",
+      "offer": "https://www.kabum.com.br/busca/logitechg",
+      "affiliate": false,
+      "price": 57.99,
+      "priceSource": "https://www.kabum.com.br/busca/logitechg",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "logitech-g203-lightsync",
+      "category": "Mouses",
+      "name": "Logitech G203 LIGHTSYNC",
+      "brand": "Logitech",
+      "image": "/imagens/teclado-mouse.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos"
+      ],
+      "specs": {
+        "Conexão": "USB com fio",
+        "DPI": "8.000",
+        "Botões": "6 programáveis",
+        "Iluminação": "RGB"
+      },
+      "note": "Modelo com fio para jogos.",
+      "source": "https://www.kabum.com.br/busca/logitechg",
+      "offer": "https://www.kabum.com.br/busca/logitechg",
+      "affiliate": false,
+      "price": 109.99,
+      "priceSource": "https://www.kabum.com.br/busca/logitechg",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "logitech-g305-lightspeed-azul",
+      "category": "Mouses",
+      "name": "Logitech G305 LIGHTSPEED azul",
+      "brand": "Logitech",
+      "image": "/imagens/teclado-mouse.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Conexão": "LIGHTSPEED sem fio",
+        "DPI": "12.000",
+        "Botões": "6 programáveis",
+        "Alimentação": "Pilha"
+      },
+      "note": "Confira o receptor e o tamanho da pegada.",
+      "source": "https://www.kabum.com.br/busca/logitechg",
+      "offer": "https://www.kabum.com.br/busca/logitechg",
+      "affiliate": false,
+      "price": 179.99,
+      "priceSource": "https://www.kabum.com.br/busca/logitechg",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "logitech-k120-abnt2",
+      "category": "Teclados",
+      "name": "Logitech K120 ABNT2",
+      "brand": "Logitech",
+      "image": "/imagens/teclado-mouse.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Conexão": "USB com fio",
+        "Layout": "ABNT2",
+        "Tipo": "Membrana"
+      },
+      "note": "Teclado básico para escritório.",
+      "source": "https://www.kabum.com.br/busca/logitechg",
+      "offer": "https://www.kabum.com.br/busca/logitechg",
+      "affiliate": false,
+      "price": 67.99,
+      "priceSource": "https://www.kabum.com.br/busca/logitechg",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "redragon-kumara-k552-rgb-brown",
+      "category": "Teclados",
+      "name": "Redragon Kumara K552 RGB Brown",
+      "brand": "Redragon",
+      "image": "/imagens/teclado-mouse.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos"
+      ],
+      "specs": {
+        "Conexão": "USB com fio",
+        "Layout": "ABNT2",
+        "Tipo": "Mecânico Outemu Brown",
+        "Formato": "TKL"
+      },
+      "note": "Confira o switch e se precisa do teclado numérico.",
+      "source": "https://www.kabum.com.br/produto/93160/teclado-mecanico-gamer-redragon-kumara-anti-ghosting-rgb-switch-outemu-brown-abnt2-preto-pt-k552rgb-1-pt-brown-",
+      "offer": "https://www.kabum.com.br/produto/93160/teclado-mecanico-gamer-redragon-kumara-anti-ghosting-rgb-switch-outemu-brown-abnt2-preto-pt-k552rgb-1-pt-brown-",
+      "affiliate": false,
+      "price": 199.99,
+      "priceSource": "https://www.kabum.com.br/produto/93160/teclado-mecanico-gamer-redragon-kumara-anti-ghosting-rgb-switch-outemu-brown-abnt2-preto-pt-k552rgb-1-pt-brown-",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "logitech-pebble-keys-2-k380s-abnt2",
+      "category": "Teclados",
+      "name": "Logitech Pebble Keys 2 K380s ABNT2",
+      "brand": "Logitech",
+      "image": "/imagens/teclado-mouse.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Conexão": "Bluetooth",
+        "Layout": "ABNT2",
+        "Tipo": "Perfil baixo",
+        "Dispositivos": "Até 3"
+      },
+      "note": "Compacto e multidispositivo.",
+      "source": "https://www.kabum.com.br/produto/1067425/teclado-sem-fio-logitech-pebble-keys-2-k380s-bluetooth-easy-switch-slim-abnt2-rosa-920-014498",
+      "offer": "https://www.kabum.com.br/produto/1067425/teclado-sem-fio-logitech-pebble-keys-2-k380s-bluetooth-easy-switch-slim-abnt2-rosa-920-014498",
+      "affiliate": false,
+      "price": 219.99,
+      "priceSource": "https://www.kabum.com.br/produto/1067425/teclado-sem-fio-logitech-pebble-keys-2-k380s-bluetooth-easy-switch-slim-abnt2-rosa-920-014498",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "kingston-sata-480-gb",
+      "category": "SSDs",
+      "name": "Kingston SATA 480 GB",
+      "brand": "Kingston",
+      "image": "/imagens/minecraft-ssd-kingston.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho",
+        "Jogos"
+      ],
+      "specs": {
+        "Capacidade": "480 GB",
+        "Interface": "SATA",
+        "Formato": "2,5″"
+      },
+      "note": "Confira modelo exato e conexão SATA.",
+      "source": "https://muitomaistech.com/aumentar-fps-minecraft-pc-fraco/",
+      "offer": "https://meli.la/2nz9TXv",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "spreaker-sata-120-gb",
+      "category": "SSDs",
+      "name": "Spreaker SATA 120 GB",
+      "brand": "Spreaker",
+      "image": "/imagens/manutencao-ssd-sata-120gb.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Capacidade": "120 GB",
+        "Interface": "SATA III",
+        "Formato": "2,5″"
+      },
+      "note": "Espaço limitado; o link abre lista com vários itens.",
+      "source": "https://muitomaistech.com/como-formatar-pc-2027/",
+      "offer": "https://meli.la/1rP8Zkw",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "lexar-nm610-pro-500-gb",
+      "category": "SSDs",
+      "name": "Lexar NM610 Pro 500 GB",
+      "brand": "Lexar",
+      "image": "/imagens/manutencao-ssd-lexar-nm610.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Capacidade": "500 GB",
+        "Interface": "NVMe",
+        "Formato": "M.2"
+      },
+      "note": "Confirme suporte NVMe; o link abre lista de produtos.",
+      "source": "https://muitomaistech.com/como-formatar-pc-2027/",
+      "offer": "https://meli.la/1rP8Zkw",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "kingston-nv3-500-gb",
+      "category": "SSDs",
+      "name": "Kingston NV3 500 GB",
+      "brand": "Kingston",
+      "image": "/imagens/nv3-500gb.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Capacidade": "500 GB",
+        "Interface": "PCIe 4.0 x4 NVMe",
+        "Formato": "M.2 2280",
+        "Leitura anunciada": "5.000 MB/s",
+        "Gravação anunciada": "3.000 MB/s"
+      },
+      "note": "Compare promoções; velocidade depende da plataforma.",
+      "source": "https://www.kabum.com.br/produto/621161/ssd-kingston-nv3-500-gb-m-2-2280-pcie-4-0-x4-nvme-leitura-5000-mb-s-gravacao-3000-mb-s-azul-snv3s-500g",
+      "offer": "https://www.kabum.com.br/produto/621161/ssd-kingston-nv3-500-gb-m-2-2280-pcie-4-0-x4-nvme-leitura-5000-mb-s-gravacao-3000-mb-s-azul-snv3s-500g",
+      "affiliate": false,
+      "price": 899.99,
+      "priceSource": "https://www.kabum.com.br/produto/621161/ssd-kingston-nv3-500-gb-m-2-2280-pcie-4-0-x4-nvme-leitura-5000-mb-s-gravacao-3000-mb-s-azul-snv3s-500g",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "cryostorm-core-s3200-8-gb",
+      "category": "Memórias RAM",
+      "name": "CryoStorm Core S3200 8 GB",
+      "brand": "CryoStorm",
+      "image": "/imagens/minecraft-ram-cryostorm.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Capacidade": "8 GB",
+        "Tipo": "DDR4 DIMM",
+        "Frequência": "3200 MHz",
+        "Latência": "CL19"
+      },
+      "note": "Desktop, confirme frequência e slots.",
+      "source": "https://muitomaistech.com/aumentar-fps-minecraft-pc-fraco/",
+      "offer": "https://meli.la/1gshhqv",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "kingston-fury-impact-8-gb",
+      "category": "Memórias RAM",
+      "name": "Kingston FURY Impact 8 GB",
+      "brand": "Kingston",
+      "image": "/imagens/minecraft-ram-notebook.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Capacidade": "8 GB",
+        "Tipo": "DDR4 SO-DIMM",
+        "Frequência": "3200 MHz",
+        "Latência": "CL20"
+      },
+      "note": "Para notebook com SO-DIMM livre, não desktop.",
+      "source": "https://muitomaistech.com/aumentar-fps-minecraft-pc-fraco/",
+      "offer": "https://meli.la/1kRzTgd",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "kingston-fury-beast-8-gb-3200",
+      "category": "Memórias RAM",
+      "name": "Kingston FURY Beast 8 GB 3200",
+      "brand": "Kingston",
+      "image": "/imagens/manutencao-ram-kingston-8gb.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Capacidade": "8 GB",
+        "Tipo": "DDR4 DIMM",
+        "Frequência": "3200 MHz",
+        "Latência": "CL16"
+      },
+      "note": "O botão Mercado Livre abre lista; preço de referência KaBuM.",
+      "source": "https://muitomaistech.com/como-formatar-pc-2027/",
+      "offer": "https://meli.la/1rP8Zkw",
+      "affiliate": true,
+      "price": 669.99,
+      "priceSource": "https://www.kabum.com.br/hardware/memoria-ram?openbox=true",
+      "priceDate": "2026-12-19",
+      "condition": "Pix · referência KaBuM · oferta em outra loja",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "corsair-vengeance-lpx-16-gb-3000",
+      "category": "Memórias RAM",
+      "name": "Corsair Vengeance LPX 16 GB 3000",
+      "brand": "Corsair",
+      "image": "/imagens/ddr4-2x8.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Capacidade": "16 GB",
+        "Tipo": "DDR4 DIMM",
+        "Frequência": "3000 MHz",
+        "Latência": "CL16"
+      },
+      "note": "Módulo individual; confirme compatibilidade.",
+      "source": "https://www.kabum.com.br/hardware/memoria-ram?openbox=true",
+      "offer": "https://www.kabum.com.br/hardware/memoria-ram?openbox=true",
+      "affiliate": false,
+      "price": 999.99,
+      "priceSource": "https://www.kabum.com.br/hardware/memoria-ram?openbox=true",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "gigabyte-a520m-k-v2",
+      "category": "Placas-mãe",
+      "name": "Gigabyte A520M K V2",
+      "brand": "Gigabyte",
+      "image": "/imagens/a520m-k-v2.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho",
+        "Jogos"
+      ],
+      "specs": {
+        "Soquete": "AM4",
+        "Chipset": "A520",
+        "Memória": "DDR4",
+        "Formato": "Micro-ATX"
+      },
+      "note": "Confira suporte à CPU e BIOS.",
+      "source": "https://www.kabum.com.br/busca/placa-mae-am4-ddr4",
+      "offer": "https://www.kabum.com.br/busca/placa-mae-am4-ddr4",
+      "affiliate": false,
+      "price": 434.9,
+      "priceSource": "https://www.kabum.com.br/busca/placa-mae-am4-ddr4",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "msi-a520m-a-pro",
+      "category": "Placas-mãe",
+      "name": "MSI A520M-A PRO",
+      "brand": "MSI",
+      "image": "/imagens/a520m-k-v2.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Estudo e trabalho",
+        "Jogos"
+      ],
+      "specs": {
+        "Soquete": "AM4",
+        "Chipset": "A520",
+        "Memória": "DDR4",
+        "Formato": "Micro-ATX"
+      },
+      "note": "Confirme CPU e BIOS na lista do fabricante.",
+      "source": "https://www.kabum.com.br/hardware/placas-mae?search-term=placa-mae-biostar",
+      "offer": "https://www.kabum.com.br/hardware/placas-mae?search-term=placa-mae-biostar",
+      "affiliate": false,
+      "price": 379.99,
+      "priceSource": "https://www.kabum.com.br/hardware/placas-mae?search-term=placa-mae-biostar",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "asus-prime-b550m-a",
+      "category": "Placas-mãe",
+      "name": "ASUS PRIME B550M-A",
+      "brand": "ASUS",
+      "image": "/imagens/a520m-k-v2.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Soquete": "AM4",
+        "Chipset": "B550",
+        "Memória": "DDR4",
+        "Formato": "Micro-ATX"
+      },
+      "note": "Confirme a revisão, slots e BIOS.",
+      "source": "https://www.kabum.com.br/busca/placa-mae-am4-ddr4",
+      "offer": "https://www.kabum.com.br/busca/placa-mae-am4-ddr4",
+      "affiliate": false,
+      "price": 599.99,
+      "priceSource": "https://www.kabum.com.br/busca/placa-mae-am4-ddr4",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "asus-tuf-gaming-b550m-plus",
+      "category": "Placas-mãe",
+      "name": "ASUS TUF Gaming B550M-Plus",
+      "brand": "ASUS",
+      "image": "/imagens/a520m-k-v2.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Soquete": "AM4",
+        "Chipset": "B550",
+        "Memória": "DDR4",
+        "Formato": "Micro-ATX"
+      },
+      "note": "Verifique compatibilidade do processador e gabinete.",
+      "source": "https://www.kabum.com.br/busca/placa-mae-am4-ddr4",
+      "offer": "https://www.kabum.com.br/busca/placa-mae-am4-ddr4",
+      "affiliate": false,
+      "price": 799.99,
+      "priceSource": "https://www.kabum.com.br/busca/placa-mae-am4-ddr4",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "msi-mag-a550bn-550-w",
+      "category": "Fontes",
+      "name": "MSI MAG A550BN 550 W",
+      "brand": "MSI",
+      "image": "/imagens/mag-a550bn.webp",
+      "illustration": true,
+      "uses": [
+        "Dia a dia",
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Potência": "550 W",
+        "Certificação": "80 Plus Bronze",
+        "Formato": "ATX"
+      },
+      "note": "Confira conectores e dimensionamento de fonte para CPU/GPU.",
+      "source": "https://muitomaistech.com/pc-gamer-barato-2027/",
+      "offer": "https://meli.la/27VATjF",
+      "affiliate": true,
+      "price": null,
+      "priceSource": "",
+      "priceDate": "",
+      "condition": "",
+      "imageKind": "Ilustração do modelo"
+    },
+    {
+      "id": "msi-mag-bn65a-650-w",
+      "category": "Fontes",
+      "name": "MSI MAG BN65A 650 W",
+      "brand": "MSI",
+      "image": "/imagens/mag-a550bn.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Potência": "650 W",
+        "Certificação": "80 Plus Bronze",
+        "PFC": "Ativo"
+      },
+      "note": "Confira conectores, garantia e requisitos da GPU.",
+      "source": "https://www.kabum.com.br/hardware/fontes/fonte-650w?msockid=13aab170709868a53e25a7d371d06917",
+      "offer": "https://www.kabum.com.br/hardware/fontes/fonte-650w?msockid=13aab170709868a53e25a7d371d06917",
+      "affiliate": false,
+      "price": 289.99,
+      "priceSource": "https://www.kabum.com.br/hardware/fontes/fonte-650w?msockid=13aab170709868a53e25a7d371d06917",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    },
+    {
+      "id": "corsair-cx650-650-w",
+      "category": "Fontes",
+      "name": "Corsair CX650 650 W",
+      "brand": "Corsair",
+      "image": "/imagens/mag-a550bn.webp",
+      "illustration": true,
+      "uses": [
+        "Jogos",
+        "Estudo e trabalho"
+      ],
+      "specs": {
+        "Potência": "650 W",
+        "Certificação": "80 Plus Bronze",
+        "Modelo": "CP-9020278-BR"
+      },
+      "note": "Confira conectores e potência recomendada pelo fabricante da GPU.",
+      "source": "https://www.kabum.com.br/hardware/fontes/fonte-650w?msockid=13aab170709868a53e25a7d371d06917",
+      "offer": "https://www.kabum.com.br/hardware/fontes/fonte-650w?msockid=13aab170709868a53e25a7d371d06917",
+      "affiliate": false,
+      "price": 349.99,
+      "priceSource": "https://www.kabum.com.br/hardware/fontes/fonte-650w?msockid=13aab170709868a53e25a7d371d06917",
+      "priceDate": "2026-12-19",
+      "condition": "Preço anunciado no Pix",
+      "imageKind": "Imagem de categoria"
+    }
+  ]
+}

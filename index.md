@@ -2,6 +2,10 @@
 
 > Compare notebooks, celulares e periféricos e aprenda a montar um home office com os guias de compra do Muito Mais Tech.
 
+## Tech Finder — comparador e busca de tecnologia
+
+[Abra o Tech Finder na página inicial](https://muitomaistech.com/#tech-finder) para comparar dois modelos da mesma categoria ou filtrar por limite de orçamento, finalidade e marca. O catálogo inicial reúne 12 categorias: celulares, notebooks, placas de vídeo, processadores, monitores, Smart TVs, mouses, teclados, SSDs, memórias RAM, placas-mãe e fontes. Os preços são referências datadas; confira o anúncio e a configuração exata. As fichas estão disponíveis em [JSON](https://muitomaistech.com/tech-finder/catalog.php).
+
 ## Artigos
 
 - [Celulares](https://muitomaistech.com/celulares/) — Artigos, comparativos, novidades e dicas sobre celulares publicados pelo Muito Mais Tech.
@@ -21,3 +25,4 @@ Campo Grande, MS, Brasil · [Telefone](tel:+5567991355789) · [WhatsApp](https:/
 O portal participa do Programa de Afiliados do Mercado Livre e pode receber comissão por compras feitas pelos links dos guias.
 
 [Site em HTML](https://muitomaistech.com/) · [Mapa do site](https://muitomaistech.com/sitemap.xml) · [MCP](https://muitomaistech.com/.well-known/mcp/server-card.json)
+
