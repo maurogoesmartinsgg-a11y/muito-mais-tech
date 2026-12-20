@@ -124,6 +124,25 @@ function tf_inbox_amazon_asin(string $url):string {
     if(!is_array($parts)||!in_array(strtolower($parts['host']??''),['amazon.com.br','www.amazon.com.br','m.amazon.com.br'],true))return '';
     return preg_match('~/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})(?:/|$)~i',$parts['path']??'',$m)?strtoupper($m[1]):'';
 }
+// Compare direct listing identifiers, never modify the affiliate URL.
+function tf_inbox_listing_key(string $url):string {
+    $asin=tf_inbox_amazon_asin($url);
+    if($asin!=='')return 'amazon:'.$asin;
+    $parts=parse_url($url);
+    if(!is_array($parts))return '';
+    $host=strtolower($parts['host']??'');$path=$parts['path']??'';
+    if($host==='shopee.com.br'||substr($host,-14)==='.shopee.com.br'){
+      if(preg_match('~(?:-i\.|/product/)(\d{1,20})[./](\d{1,20})(?:/|$)~',$path,$m))return 'shopee:'.$m[1].':'.$m[2];
+    }
+    if(in_array($host,['aliexpress.com','www.aliexpress.com','pt.aliexpress.com','m.aliexpress.com','aliexpress.com.br','www.aliexpress.com.br'],true)){
+      if(preg_match('~/item/(\d{1,20})\.html(?:/|$)~',$path,$m))return 'aliexpress:'.$m[1];
+    }
+    if($host==='mercadolivre.com.br'||substr($host,-20)==='.mercadolivre.com.br'){
+      // Keep listing IDs and catalogue IDs distinct: different offers can share a catalogue.
+      if(preg_match('~/(MLB)-(\d{1,20})(?:[-/]|$)~i',$path,$m))return 'mercadolivre:listing:'.strtoupper($m[1]).$m[2];
+    }
+    return '';
+}
 function tf_inbox_action(PDO $db,string $action,array $all,array $overrides,array $categories):void {
     if($action==='inbox_add'){
       $store=field('store',100);$productName=field('product_name',255);if($store==='')throw new InvalidArgumentException('Informe a loja.');
@@ -141,24 +160,24 @@ function tf_inbox_action(PDO $db,string $action,array $all,array $overrides,arra
         if(!$dt||$dt->format('Y-m-d')!==$date||$date>$today)throw new InvalidArgumentException('Informe uma data de conferência válida.');
       }
       foreach($links as $url)weburl(tf_inbox_text($url,1500));
-      // Serialize inbox additions so different direct URLs for one ASIN cannot race.
+      // Serialize inbox additions so different direct URLs for one listing cannot race.
       if((int)$db->query("SELECT GET_LOCK('mmt_tf_link_inbox_add',5)")->fetchColumn()!==1)
         throw new InvalidArgumentException('Outro cadastro está em andamento. Tente novamente.');
       $new=0;$duplicates=0;
       try{
         $db->beginTransaction();
-        $knownUrls=[];$knownAsins=[];
-        $remember=static function(string $url)use(&$knownUrls,&$knownAsins){
+        $knownUrls=[];$knownListings=[];
+        $remember=static function(string $url)use(&$knownUrls,&$knownListings){
           $knownUrls[hash('sha256',$url)]=true;
-          $asin=tf_inbox_amazon_asin($url);if($asin!=='')$knownAsins[$asin]=true;
+          $listing=tf_inbox_listing_key($url);if($listing!=='')$knownListings[$listing]=true;
         };
         foreach($db->query('SELECT url FROM tf_link_inbox') as $row)$remember($row['url']);
         foreach($db->query('SELECT url FROM tf_manual_offers') as $row)$remember($row['url']);
         foreach($all as $p)if(!empty($p['offer'])&&is_string($p['offer']))$remember($p['offer']);
         $q=$db->prepare('INSERT IGNORE INTO tf_link_inbox(store,product_name,url,url_hash,price,price_date) VALUES(?,?,?,?,?,?)');
         foreach($links as $url){
-          $asin=tf_inbox_amazon_asin($url);
-          if(isset($knownUrls[hash('sha256',$url)])||($asin!==''&&isset($knownAsins[$asin]))){$duplicates++;continue;}
+          $listing=tf_inbox_listing_key($url);
+          if(isset($knownUrls[hash('sha256',$url)])||($listing!==''&&isset($knownListings[$listing]))){$duplicates++;continue;}
           // Save the exact submitted URL; the ASIN is used only for comparison.
           $q->execute([$store,$productName,$url,hash('sha256',$url),$price,$date]);
           if($q->rowCount()===1){$new++;$remember($url);}else{$duplicates++;}
