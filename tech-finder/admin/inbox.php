@@ -118,6 +118,12 @@ function tf_inbox_price(string $raw):string {
     if($whole===''&&$cents==='00')throw new InvalidArgumentException('Informe um preço maior que zero.');
     return ($whole===''?'0':$whole).'.'.$cents;
 }
+// Identify direct Amazon product URLs without rewriting affiliate URLs.
+function tf_inbox_amazon_asin(string $url):string {
+    $parts=parse_url($url);
+    if(!is_array($parts)||!in_array(strtolower($parts['host']??''),['amazon.com.br','www.amazon.com.br','m.amazon.com.br'],true))return '';
+    return preg_match('~/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})(?:/|$)~i',$parts['path']??'',$m)?strtoupper($m[1]):'';
+}
 function tf_inbox_action(PDO $db,string $action,array $all,array $overrides,array $categories):void {
     if($action==='inbox_add'){
       $store=field('store',100);$productName=field('product_name',255);if($store==='')throw new InvalidArgumentException('Informe a loja.');
@@ -128,13 +134,42 @@ function tf_inbox_action(PDO $db,string $action,array $all,array $overrides,arra
       if($raw!==''){
         if(count($links)!==1)throw new InvalidArgumentException('Informe o preço apenas ao cadastrar um link por vez.');
         $price=tf_inbox_price($raw);
-        $date=(new DateTimeImmutable('today',new DateTimeZone('America/Campo_Grande')))->format('Y-m-d');
+        $zone=new DateTimeZone('America/Campo_Grande');
+        $today=(new DateTimeImmutable('today',$zone))->format('Y-m-d');
+        $date=field('price_date',10)?:$today;
+        $dt=DateTimeImmutable::createFromFormat('!Y-m-d',$date,$zone);
+        if(!$dt||$dt->format('Y-m-d')!==$date||$date>$today)throw new InvalidArgumentException('Informe uma data de conferência válida.');
       }
       foreach($links as $url)weburl(tf_inbox_text($url,1500));
-      $db->beginTransaction();$new=0;
-      $q=$db->prepare('INSERT IGNORE INTO tf_link_inbox(store,product_name,url,url_hash,price,price_date) VALUES(?,?,?,?,?,?)');
-      foreach($links as $url){$q->execute([$store,$productName,$url,hash('sha256',$url),$price,$date]);$new+=$q->rowCount();}
-      $db->commit();tf_inbox_redirect($new.' link(s) adicionado(s). '.(count($links)-$new).' repetido(s) ignorado(s).');
+      // Serialize inbox additions so different direct URLs for one ASIN cannot race.
+      if((int)$db->query("SELECT GET_LOCK('mmt_tf_link_inbox_add',5)")->fetchColumn()!==1)
+        throw new InvalidArgumentException('Outro cadastro está em andamento. Tente novamente.');
+      $new=0;$duplicates=0;
+      try{
+        $db->beginTransaction();
+        $knownUrls=[];$knownAsins=[];
+        $remember=static function(string $url)use(&$knownUrls,&$knownAsins){
+          $knownUrls[hash('sha256',$url)]=true;
+          $asin=tf_inbox_amazon_asin($url);if($asin!=='')$knownAsins[$asin]=true;
+        };
+        foreach($db->query('SELECT url FROM tf_link_inbox') as $row)$remember($row['url']);
+        foreach($db->query('SELECT url FROM tf_manual_offers') as $row)$remember($row['url']);
+        foreach($all as $p)if(!empty($p['offer'])&&is_string($p['offer']))$remember($p['offer']);
+        $q=$db->prepare('INSERT IGNORE INTO tf_link_inbox(store,product_name,url,url_hash,price,price_date) VALUES(?,?,?,?,?,?)');
+        foreach($links as $url){
+          $asin=tf_inbox_amazon_asin($url);
+          if(isset($knownUrls[hash('sha256',$url)])||($asin!==''&&isset($knownAsins[$asin]))){$duplicates++;continue;}
+          // Save the exact submitted URL; the ASIN is used only for comparison.
+          $q->execute([$store,$productName,$url,hash('sha256',$url),$price,$date]);
+          if($q->rowCount()===1){$new++;$remember($url);}else{$duplicates++;}
+        }
+        $db->commit();
+      }finally{
+        if($db->inTransaction())$db->rollBack();
+        $db->query("SELECT RELEASE_LOCK('mmt_tf_link_inbox_add')");
+      }
+      if(count($links)===1&&$duplicates===1)tf_inbox_redirect('Este link ou anúncio já existe. O cadastro original não foi alterado.');
+      tf_inbox_redirect($new.' link(s) adicionado(s). '.$duplicates.' repetido(s) ignorado(s), sem alterar os registros existentes.');
     }
     if($action==='inbox_import'){
       $raw=field('draft_json',1000000);$file=$_FILES['draft_file']??null;
