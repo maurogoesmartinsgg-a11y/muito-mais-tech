@@ -12,3 +12,9 @@ if(research)research.addEventListener('click',async()=>{
  try{await navigator.clipboard.writeText(prompt);document.getElementById('copy-status').textContent='Pedido copiado. Cole no ChatGPT para pesquisar.';}
  catch{document.getElementById('copy-status').textContent='Não foi possível copiar. Peça ao ChatGPT as especificações usando o nome do produto.';}
 });
+const selectAll=document.getElementById('inbox-select-all');
+if(selectAll){
+ const boxes=[...document.querySelectorAll('input[name="publish_ids[]"]')];
+ selectAll.addEventListener('change',()=>boxes.forEach(box=>box.checked=selectAll.checked));
+ boxes.forEach(box=>box.addEventListener('change',()=>{selectAll.checked=boxes.every(b=>b.checked);selectAll.indeterminate=!selectAll.checked&&boxes.some(b=>b.checked)}));
+}

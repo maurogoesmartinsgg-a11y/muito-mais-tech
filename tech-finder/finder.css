@@ -84,3 +84,5 @@
 .tf-offer-info{display:flex;flex-direction:column;min-width:0;gap:2px;color:#dceee1;overflow-wrap:anywhere}
 .tf-offer-info strong{font-size:13px}.tf-offer-price{font-weight:700;color:var(--neon,#43ee8c);font-size:15px}.tf-offer-info small{font-size:11px;color:#a5b9ad}.tf-offer .tf-buy{flex:none;font-size:12px;padding:9px 11px}
 @media(max-width:420px){.tf-offer{flex-direction:column;align-items:stretch}.tf-offer .tf-buy{text-align:center}}
+
+.tf-extra-specs{margin:8px 0}.tf-extra-specs summary{cursor:pointer;color:#39ed8e;font-size:13px;font-weight:700}.tf-extra-specs dl{margin-top:10px}

@@ -43,7 +43,7 @@ return d;
 function card(p,compact=false){
 let c=document.createElement('article');c.className='tf-product';
 let b=document.createElement('div');b.className='tf-body';b.append(txt('div',p.brand,'tf-brand'),txt('h3',p.name),priceBlock(p));
-const dl=document.createElement('dl');dl.className='tf-mini-specs';for(const [key,v] of Object.entries(p.specs||{}).filter(([,v])=>v).slice(0,4)){const row=document.createElement('div');row.append(txt('dt',key),txt('dd',v));dl.append(row)}b.append(dl,txt('p',p.note,'tf-note'));
+const dl=document.createElement('dl');dl.className='tf-mini-specs';for(const [key,v] of Object.entries(p.specs||{}).filter(([,v])=>v).slice(0,4)){const row=document.createElement('div');row.append(txt('dt',key),txt('dd',v));dl.append(row)}b.append(dl,txt('p',p.note,'tf-note'));const moreSpecs=Object.entries(p.specs||{}).filter(([,v])=>v).slice(4);if(moreSpecs.length){const details=document.createElement('details');details.className='tf-extra-specs';details.append(txt('summary','Ver ficha técnica completa'));const list=document.createElement('dl');list.className='tf-mini-specs';for(const [key,value] of moreSpecs){const row=document.createElement('div');row.append(txt('dt',key),txt('dd',value));list.append(row)}details.append(list);b.append(details)}
 const a=document.createElement('div');a.className='tf-card-actions';
 if(Array.isArray(p.offers)){
  const section=txt('div','','tf-offers');

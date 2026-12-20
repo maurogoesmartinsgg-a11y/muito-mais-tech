@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require dirname(__DIR__).'/manual.php';
+require __DIR__.'/inbox.php';
 ini_set('display_errors','0');
 header('X-Robots-Tag: noindex, nofollow, noarchive');
 header('Cache-Control: no-store, private');
@@ -58,7 +59,7 @@ function product_data(PDO $db,array $old):array{
     $q->bindValue(1,$media);$q->bindValue(2,$info['mime']);$q->bindValue(3,$raw,PDO::PARAM_LOB);$q->execute();$img='/tech-finder/media.php?id='.$media;
   }
   $uses=array_values(array_unique(array_filter(array_map('trim',explode(',',field('uses',500))),static function($v){return $v!=='';})));
-  return ['name'=>$name,'category'=>$cat,'brand'=>field('brand',100),'image'=>$img,'imageKind'=>field('image_kind',100)?:'Imagem ilustrativa','specs'=>$specs?:new stdClass(),'uses'=>$uses,'note'=>field('note',2000),'source'=>weburl(field('source',1500))];
+  return ['name'=>$name,'category'=>$cat,'brand'=>field('brand',100),'image'=>$img,'imageKind'=>field('image_kind',100)?:'Imagem ilustrativa','specs'=>$specs?:new stdClass(),'uses'=>$uses,'note'=>field('note',2000),'source'=>weburl(field('source',1500)),'articles'=>$old['articles']??[]];
 }
 function save_offer(PDO $db,string $id,int $offerId=0):void{
   $store=field('store',100);$url=weburl(field('url',1500));
@@ -76,6 +77,8 @@ function save_offer(PDO $db,string $id,int $offerId=0):void{
     $q=$db->prepare('INSERT INTO tf_manual_offers(store,url,price,price_date,condition_label,affiliate,active,product_id) VALUES(?,?,?,?,?,?,?,?)');$q->execute([...$values,$id]);
   }
 }
+$view=isset($_GET['edit'])||($_GET['view']??'')==='products'?'products':'inbox';
+$inboxRows=[];$inboxCounts=['pending'=>0,'ready'=>0,'published'=>0,'archived'=>0];
 $err='';$ready=false;$authorized=false;$base=[];$all=[];$overrides=[];$offers=[];
 $setup=dirname(__DIR__,3).'/techfinder-admin-setup.txt';
 try{
@@ -125,6 +128,13 @@ try{
       $all[$row['id']]=array_merge($all[$row['id']]??[],$p,['id'=>$row['id']]);
     }
     $offers=tf_manual_read_offers($db);
+    $inboxCategories=array_values(array_unique(array_merge(array_column($all,'category'),['Computadores','Gabinetes','HDs','Headsets','Acessórios'])));
+    if($view==='inbox'||($_SERVER['REQUEST_METHOD']==='POST'&&strpos($action,'inbox_')===0)){
+      tf_inbox_schema($db);
+      if($_SERVER['REQUEST_METHOD']==='POST'&&strpos($action,'inbox_')===0)tf_inbox_action($db,$action,$all,$overrides,$inboxCategories);
+      if(($_GET['export']??'')==='1'&&$_SERVER['REQUEST_METHOD']==='GET')tf_inbox_export($db,$all,$overrides,$inboxCategories);
+      $inboxRows=tf_inbox_rows($db);$inboxCounts=tf_inbox_counts($db);
+    }
     if($_SERVER['REQUEST_METHOD']==='POST'){
       $id=field('id',140);if($id!==''&&!isset($all[$id]))throw new InvalidArgumentException('Produto não encontrado.');
       if($action==='product'){
@@ -148,6 +158,7 @@ try{
   }
 }catch(InvalidArgumentException $e){if(isset($db)&&$db->inTransaction())$db->rollBack();$err=$e->getMessage();}
 catch(Throwable $e){if(isset($db)&&$db->inTransaction())$db->rollBack();error_log('Tech Finder admin: operation failed');$err='Não foi possível concluir. Confira a conexão do banco de dados e tente novamente.';}
+if($authorized&&$view==='inbox'&&$err){try{$inboxRows=tf_inbox_rows($db);$inboxCounts=tf_inbox_counts($db);}catch(Throwable $e){}}
 $flash=$_SESSION['flash']??'';unset($_SESSION['flash']);
 $edit=$_GET['edit']??'';if(!is_string($edit)||!isset($all[$edit]))$edit='';
 $p=$edit!==''?$all[$edit]:[];
@@ -167,7 +178,7 @@ function offer_fields(array $o,string $today):void{?>
   <div class="checks"><label><input name="affiliate" type="checkbox" <?=!isset($o['affiliate'])||$o['affiliate']?'checked':''?>> Link de afiliado</label><label><input name="offer_active" type="checkbox" <?=!isset($o['active'])||$o['active']?'checked':''?>> Oferta publicada</label></div>
 <?php }
 ?>
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Painel Tech Finder | Muito Mais Tech</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="admin.css?v=1"><script src="admin.js?v=1" defer></script></head>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Painel Tech Finder | Muito Mais Tech</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="admin.css?v=2"><script src="admin.js?v=2" defer></script></head>
 <body><header><a href="/"><img src="/imagens/logo-muito-mais-tech.svg" width="190" height="43" alt="Muito Mais Tech"></a><span>Painel de produtos</span><?php if($authorized):?><form method="post"><?php token();?><input type="hidden" name="action" value="logout"><button class="secondary">Sair</button></form><?php endif;?></header>
 <main>
 <?php if($err):?><div class="alert error" role="alert"><?=h($err)?></div><?php endif;?>
@@ -178,9 +189,11 @@ function offer_fields(array $o,string $today):void{?>
 <?php else:?><p>O painel está protegido e ainda não foi ativado. Configure o acesso privado na hospedagem.</p><?php endif;?>
 <a href="/">Voltar ao portal</a></section>
 <?php else:?>
+<nav class="admin-tabs" aria-label="Seções"><a href="?view=inbox" <?= $view==='inbox'?'aria-current="page"':''?>>Caixa de entrada de links</a><a href="?view=products" <?= $view==='products'?'aria-current="page"':''?>>Produtos e ofertas</a></nav>
+<?php if($view==='inbox'){require __DIR__.'/inbox-view.php';}else{?>
 <div class="top"><div><h1>Produtos e ofertas</h1><p>Cadastre um produto uma vez e adicione links de diferentes lojas.</p></div><a class="button secondary" href="/#tech-finder" target="_blank" rel="noopener">Ver comparador ↗</a></div>
 <div class="stats"><div><strong><?=count($all)?></strong><span>Produtos</span></div><div><strong><?=count($offers)?></strong><span>Ofertas cadastradas</span></div><div><strong><?=count(array_filter($offers,static function($o){return (bool)$o['active'];}))?></strong><span>Ofertas ativas</span></div></div>
-<div class="layout"><aside class="panel"><div class="asidehead"><h2>Catálogo</h2><a class="button" href="./">+ Novo</a></div><input id="filter" type="search" placeholder="Pesquisar produto ou categoria" aria-label="Pesquisar produtos"><div class="product-list" id="product-list">
+<div class="layout"><aside class="panel"><div class="asidehead"><h2>Catálogo</h2><a class="button" href="?view=products">+ Novo</a></div><input id="filter" type="search" placeholder="Pesquisar produto ou categoria" aria-label="Pesquisar produtos"><div class="product-list" id="product-list">
 <?php foreach($all as $item):$hidden=isset($overrides[$item['id']])&&!(int)$overrides[$item['id']]['active'];?>
 <a href="?edit=<?=h(rawurlencode($item['id']))?>" class="item <?=$edit===$item['id']?'selected':''?>" data-search="<?=h($item['name'].' '.$item['category'].' '.($item['brand']??''))?>"><strong><?=h($item['name'])?></strong><span><?=h($item['category'])?><?= $hidden?' · Arquivado':''?></span></a>
 <?php endforeach;?></div></aside>
@@ -210,5 +223,6 @@ function offer_fields(array $o,string $today):void{?>
 <h3>Adicionar oferta</h3><form method="post"><?php token();?><input type="hidden" name="action" value="offer"><input type="hidden" name="id" value="<?=h($edit)?>"><?php offer_fields([],$today);?><button>Adicionar oferta</button></form></section>
 <?php endif;?>
 </div></div><datalist id="categories"><?php foreach($categories as $c):?><option value="<?=h($c)?>"><?php endforeach;?></datalist><datalist id="stores"><?php foreach(['Mercado Livre','KaBuM!','AliExpress','Shopee','Amazon','Magalu','Pichau','TerabyteShop','Samsung'] as $s):?><option value="<?=h($s)?>"><?php endforeach;?></datalist>
+<?php }?>
 <?php endif;?>
 </main></body></html>

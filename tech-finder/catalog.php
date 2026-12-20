@@ -100,4 +100,14 @@ if (is_readable($configPath)) {
         error_log('Tech Finder: database catalog unavailable.');
     }
 }
+if (isset($_GET['article'])) {
+    $article=$_GET['article'];
+    if (!is_string($article)||!preg_match('~^/[a-z0-9][a-z0-9-]{0,130}/$~D',$article)) {
+        http_response_code(400);echo '{"products":[]}';exit;
+    }
+    $products=array_values(array_filter($seed['products'],static function($p)use($article){
+        return in_array($article,$p['articles']??[],true)&&!empty($p['offers']);
+    }));
+    echo json_encode(['products'=>$products],JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_INVALID_UTF8_SUBSTITUTE);exit;
+}
 echo json_encode($seed, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE);
