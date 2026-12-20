@@ -102,6 +102,22 @@ function tf_inbox_row(PDO $db,int $id):array {
     $q=$db->prepare('SELECT * FROM tf_link_inbox WHERE id=? FOR UPDATE');$q->execute([$id]);
     $row=$q->fetch();if(!$row)throw new InvalidArgumentException('Link não encontrado.');return $row;
 }
+// Accept common price formats without silently joining separate numbers.
+function tf_inbox_price(string $raw):string {
+    $value=preg_replace('/^\h+|\h+$/u','',$raw);
+    $value=is_string($value)?preg_replace('/^R\$\h*/iu','',$value):null;
+    if(is_string($value)&&preg_match('/^\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?$/D',$value)){
+      $value=str_replace('.','',$value);
+    }elseif(is_string($value)&&preg_match('/^\d{1,3}(?:,\d{3})+\.\d{1,2}$/D',$value)){
+      $value=str_replace(',','',$value);
+    }
+    if(!is_string($value)||!preg_match('/^\d{1,7}(?:[.,]\d{1,2})?$/D',$value))
+      throw new InvalidArgumentException('Preço inválido. Use 1299,90 ou R$ 1.299,90.');
+    $parts=explode('.',str_replace(',','.',$value),2);
+    $whole=ltrim($parts[0],'0');$cents=str_pad($parts[1]??'',2,'0');
+    if($whole===''&&$cents==='00')throw new InvalidArgumentException('Informe um preço maior que zero.');
+    return ($whole===''?'0':$whole).'.'.$cents;
+}
 function tf_inbox_action(PDO $db,string $action,array $all,array $overrides,array $categories):void {
     if($action==='inbox_add'){
       $store=field('store',100);$productName=field('product_name',255);if($store==='')throw new InvalidArgumentException('Informe a loja.');
@@ -111,7 +127,7 @@ function tf_inbox_action(PDO $db,string $action,array $all,array $overrides,arra
       $raw=field('price',20);$price=null;$date=null;
       if($raw!==''){
         if(count($links)!==1)throw new InvalidArgumentException('Informe o preço apenas ao cadastrar um link por vez.');
-        if(!preg_match('/^\d{1,7}(?:[.,]\d{1,2})?$/D',$raw)||($price=(float)str_replace(',','.',$raw))<=0)throw new InvalidArgumentException('Preço inválido. Exemplo: 1299,90.');
+        $price=tf_inbox_price($raw);
         $date=(new DateTimeImmutable('today',new DateTimeZone('America/Campo_Grande')))->format('Y-m-d');
       }
       foreach($links as $url)weburl(tf_inbox_text($url,1500));
