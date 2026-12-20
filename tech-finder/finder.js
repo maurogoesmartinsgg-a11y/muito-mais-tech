@@ -25,6 +25,7 @@ submit.firstChild.textContent=mode==='budget'?'Encontrar produtos ':'Comparar ag
 }
 function photo(p){
 let f=document.createElement('figure');f.className='tf-photo';const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt=p.imageKind==='Imagem de categoria'?'Ilustração da categoria '+p.category:'Imagem ilustrativa de '+p.name;
+if(!p.image){f.classList.add('tf-photo-missing');f.append(txt('span','Imagem não cadastrada'));return f;}
 img.src=safeUrl(p.image)||'/imagens/celulares.webp';img.addEventListener('error',()=>{img.hidden=true;f.classList.add('tf-photo-missing')},{once:true});f.append(img,txt('span',p.imageKind||'Imagem ilustrativa'));return f;
 }
 function priceBlock(p){
@@ -32,7 +33,7 @@ const d=document.createElement('div');
 if(Number.isFinite(p.price)){
 d.append(txt('div',money.format(p.price),'tf-price'));
 const meta=txt('div',(p.condition||'Preço anunciado')+' • '+date(p.priceDate),'tf-price-meta');
-if(p.priceSource){meta.append(document.createTextNode(' · '),external('Fonte do preço',p.priceSource,'',false))}
+if(p.priceSource&&!Array.isArray(p.offers)){meta.append(document.createTextNode(' · '),external('Fonte do preço',p.priceSource,'',false))}
 d.append(meta);
 }else if(p.estimate){
 d.append(txt('div',money.format(p.estimate.min)+'–'+money.format(p.estimate.max),'tf-price'),txt('div',p.estimate.label,'tf-price-meta'));
@@ -44,7 +45,18 @@ let c=document.createElement('article');c.className='tf-product';
 let b=document.createElement('div');b.className='tf-body';b.append(txt('div',p.brand,'tf-brand'),txt('h3',p.name),priceBlock(p));
 const dl=document.createElement('dl');dl.className='tf-mini-specs';for(const [key,v] of Object.entries(p.specs||{}).filter(([,v])=>v).slice(0,4)){const row=document.createElement('div');row.append(txt('dt',key),txt('dd',v));dl.append(row)}b.append(dl,txt('p',p.note,'tf-note'));
 const a=document.createElement('div');a.className='tf-card-actions';
-if(p.offer){a.append(external(p.affiliate?'Ver no Mercado Livre ↗':p.offer.includes('/produto/')?'Consultar oferta ↗':'Localizar na loja ↗',p.offer,'tf-buy',p.affiliate));if(p.affiliate&&p.priceSource?.includes('kabum.com.br'))a.append(external('Ver preço na loja consultada ↗',p.priceSource,'tf-source'))}
+if(Array.isArray(p.offers)){
+ const section=txt('div','','tf-offers');
+ if(!p.offers.length)section.append(txt('p','Nenhuma oferta ativa','tf-price-meta'));
+ for(const offer of p.offers){
+  const item=txt('div','','tf-offer');
+  const info=txt('div','','tf-offer-info');info.append(txt('strong',offer.store),txt('span',Number.isFinite(offer.price)?money.format(offer.price):'Consultar preço','tf-offer-price'));
+  const details=[offer.condition,offer.priceDate?'Conferido em '+date(offer.priceDate):'',offer.stale?'Preço antigo — consulte a loja':''].filter(Boolean).join(' · ');
+  if(details)info.append(txt('small',details));
+  item.append(info,external('Ver oferta ↗',offer.url,'tf-buy',offer.affiliate));section.append(item);
+ }
+ a.append(section);
+}else if(p.offer){a.append(external(p.affiliate?'Ver no Mercado Livre ↗':p.offer.includes('/produto/')?'Consultar oferta ↗':'Localizar na loja ↗',p.offer,'tf-buy',p.affiliate));if(p.affiliate&&p.priceSource?.includes('kabum.com.br'))a.append(external('Ver preço na loja consultada ↗',p.priceSource,'tf-source'))}
 else a.append(external('Buscar no Mercado Livre ↗','https://lista.mercadolivre.com.br/'+encodeURIComponent(p.name),'tf-buy'));
 if(!compact){const button=txt('button',selected.has(p.id)?'✓ Selecionado':'Adicionar à comparação','tf-add');button.type='button';button.dataset.id=p.id;button.setAttribute('aria-pressed',String(selected.has(p.id)));button.addEventListener('click',()=>{if(selected.has(p.id))selected.delete(p.id);else if(selected.size<2)selected.add(p.id);else{showMessage('Você pode comparar 2 produtos. Desmarque um para alterar a seleção.');return}syncSelected()});a.append(button)}
 b.append(a);if(p.source)b.append(external('Ficha técnica / referência ↗',p.source,'tf-source'));c.append(photo(p),b);return c;
@@ -91,14 +103,14 @@ form.addEventListener('submit',e=>{e.preventDefault();if(mode==='budget')budgetS
 more.addEventListener('click',()=>{limit+=6;renderList()});
 compareSelected.addEventListener('click',()=>{if(selected.size===2){const [a,b]=[...selected].map(id=>catalog.find(p=>p.id===id));compare(a,b)}});
 el('tf-reset').addEventListener('click',()=>{results.hidden=true;selected.clear();scrollTo(root);category.focus({preventScroll:true})});
-function isValid(data){return data && Array.isArray(data.categories)&&Array.isArray(data.products)&&data.products.length&&data.products.every(p=>p.id&&p.name&&p.category&&Array.isArray(p.uses)&&p.specs)}
+function isValid(data){return data && Array.isArray(data.categories)&&Array.isArray(data.products)&&data.products.every(p=>p.id&&p.name&&p.category&&Array.isArray(p.uses)&&p.specs)}
 async function loadCatalog(){
 let data;
-for(const path of ['/tech-finder/catalog.php?v=1','/tech-finder/catalog.json?v=1']){
+for(const path of ['/tech-finder/catalog.php?v=3','/tech-finder/catalog.json?v=1']){
 try{const response=await fetch(path,{credentials:'same-origin',cache:'no-cache',signal:AbortSignal.timeout?AbortSignal.timeout(7000):undefined});if(!response.ok)continue;const received=await response.json();if(isValid(received)){data=received;break}}catch{}
 }
 if(!data){category.replaceChildren(option('Catálogo indisponível',''));showMessage('Não foi possível carregar o catálogo. Atualize a página para tentar novamente.');return}
-catalog=data.products;category.replaceChildren(...data.categories.filter(c=>catalog.some(p=>p.category===c)).map(c=>option(c,c)));category.disabled=false;submit.disabled=false;
+catalog=data.products;if(!catalog.length){category.replaceChildren(option('Nenhum produto publicado',''));showMessage('Ainda não há produtos publicados.');return;}category.replaceChildren(...data.categories.filter(c=>catalog.some(p=>p.category===c)).map(c=>option(c,c)));category.disabled=false;submit.disabled=false;
 el('tf-count').textContent=catalog.length+' produtos • '+data.categories.length+' categorias';
 refreshFields();showMessage('Escolha uma categoria. Deixe o orçamento vazio para ver todos os preços e modelos.');
 }

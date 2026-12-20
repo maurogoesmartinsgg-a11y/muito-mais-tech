@@ -77,3 +77,10 @@
 @media(max-width:700px){.tf-compare-grid .tf-product{display:flex;flex-direction:column;align-items:stretch}.tf-compare-grid .tf-photo{aspect-ratio:16/9;border-radius:0}.tf-compare-grid .tf-body{padding:10px}.tf-compare-grid .tf-card-actions a{word-break:break-word}.tf-compare-grid .tf-body h3{font-size:.92rem}}
 @media(max-width:420px){.tf-fields{grid-template-columns:minmax(0,1fr)}.tf-modes{gap:4px}}
 .tf-add:disabled{opacity:.45;cursor:not-allowed}
+
+/* Manual multi-store offers */
+.tf-offers{width:100%;display:grid;gap:8px}
+.tf-offer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #30453a;border-radius:10px;background:#0d1812;min-width:0}
+.tf-offer-info{display:flex;flex-direction:column;min-width:0;gap:2px;color:#dceee1;overflow-wrap:anywhere}
+.tf-offer-info strong{font-size:13px}.tf-offer-price{font-weight:700;color:var(--neon,#43ee8c);font-size:15px}.tf-offer-info small{font-size:11px;color:#a5b9ad}.tf-offer .tf-buy{flex:none;font-size:12px;padding:9px 11px}
+@media(max-width:420px){.tf-offer{flex-direction:column;align-items:stretch}.tf-offer .tf-buy{text-align:center}}
