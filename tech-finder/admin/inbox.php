@@ -3,13 +3,15 @@ declare(strict_types=1);
 // Only index.php calls these helpers, after authenticating the administrator.
 function tf_inbox_schema(PDO $db):void {
     $db->exec("CREATE TABLE IF NOT EXISTS tf_link_inbox (
-      id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, store VARCHAR(100) NOT NULL,
+      id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, store VARCHAR(100) NOT NULL, product_name VARCHAR(255) NOT NULL DEFAULT '',
       url VARCHAR(1500) NOT NULL, url_hash CHAR(64) NOT NULL UNIQUE, price DECIMAL(12,2) NULL,
       price_date DATE NULL, status VARCHAR(20) NOT NULL DEFAULT 'pending', draft LONGTEXT NULL,
       product_id VARCHAR(140) NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
       INDEX idx_status(status,id)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $columns=$db->query("SHOW COLUMNS FROM tf_link_inbox LIKE 'product_name'")->fetchAll();
+    if(!$columns)$db->exec("ALTER TABLE tf_link_inbox ADD COLUMN product_name VARCHAR(255) NOT NULL DEFAULT '' AFTER store");
 }
 function tf_inbox_redirect(string $message):void {
     $_SESSION['flash']=$message;header('Location: /tech-finder/admin/?view=inbox',true,303);exit;
@@ -85,7 +87,7 @@ function tf_inbox_rows(PDO $db):array {
     return $db->query($sql)->fetchAll();
 }
 function tf_inbox_export(PDO $db,array $all,array $overrides,array $categories):void {
-    $rows=$db->query("SELECT id,store,url,price,price_date,status FROM tf_link_inbox WHERE status IN ('pending','ready') ORDER BY id")->fetchAll();
+    $rows=$db->query("SELECT id,store,product_name,url,price,price_date,status FROM tf_link_inbox WHERE status IN ('pending','ready') ORDER BY id")->fetchAll();
     $existing=[];
     foreach($all as $id=>$p)if(!isset($overrides[$id])||(int)$overrides[$id]['active'])
       $existing[]=['id'=>$id,'name'=>$p['name'],'category'=>$p['category'],'brand'=>$p['brand']??''];
@@ -102,9 +104,10 @@ function tf_inbox_row(PDO $db,int $id):array {
 }
 function tf_inbox_action(PDO $db,string $action,array $all,array $overrides,array $categories):void {
     if($action==='inbox_add'){
-      $store=field('store',100);if($store==='')throw new InvalidArgumentException('Informe a loja.');
+      $store=field('store',100);$productName=field('product_name',255);if($store==='')throw new InvalidArgumentException('Informe a loja.');
       $links=array_values(array_unique(array_filter(array_map('trim',preg_split('/\R/u',field('links',75000))?:[]))));
       if(!count($links)||count($links)>50)throw new InvalidArgumentException('Cole de 1 a 50 links, um por linha, da mesma loja.');
+      if(count($links)>1&&$productName!=='')throw new InvalidArgumentException('Para vários links, deixe o nome em branco e cadastre os nomes individualmente.');
       $raw=field('price',20);$price=null;$date=null;
       if($raw!==''){
         if(count($links)!==1)throw new InvalidArgumentException('Informe o preço apenas ao cadastrar um link por vez.');
@@ -113,8 +116,8 @@ function tf_inbox_action(PDO $db,string $action,array $all,array $overrides,arra
       }
       foreach($links as $url)weburl(tf_inbox_text($url,1500));
       $db->beginTransaction();$new=0;
-      $q=$db->prepare('INSERT IGNORE INTO tf_link_inbox(store,url,url_hash,price,price_date) VALUES(?,?,?,?,?)');
-      foreach($links as $url){$q->execute([$store,$url,hash('sha256',$url),$price,$date]);$new+=$q->rowCount();}
+      $q=$db->prepare('INSERT IGNORE INTO tf_link_inbox(store,product_name,url,url_hash,price,price_date) VALUES(?,?,?,?,?,?)');
+      foreach($links as $url){$q->execute([$store,$productName,$url,hash('sha256',$url),$price,$date]);$new+=$q->rowCount();}
       $db->commit();tf_inbox_redirect($new.' link(s) adicionado(s). '.(count($links)-$new).' repetido(s) ignorado(s).');
     }
     if($action==='inbox_import'){
