@@ -1,0 +1,82 @@
+name: Teste isolado de cadastro rapido
+on:
+  push:
+    branches: [produtos/teste-cadastro-rapido]
+permissions:
+  contents: read
+jobs:
+  inbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: mmt-test-only
+          MYSQL_DATABASE: mmt_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar PHP e JavaScript
+        run: |
+          php -l tech-finder/admin/inbox.php
+          php -l tech-finder/admin/inbox-view.php
+          node --check tech-finder/admin/capture-import.js
+          php -m | grep -i pdo_mysql
+      - name: Testar banco descartavel
+        run: |
+          cat > /tmp/mmt-inbox-test.php <<'PHP'
+          <?php
+          declare(strict_types=1);
+          require getcwd().'/tech-finder/admin/inbox.php';
+          function field(string $key,int $max=255):string{
+            $v=$_POST[$key]??'';
+            if(!is_string($v)||strlen($v)>$max)throw new InvalidArgumentException('Invalid field');
+            return trim($v);
+          }
+          function weburl(string $v,bool $local=false):string {
+            if(!filter_var($v,FILTER_VALIDATE_URL)||parse_url($v,PHP_URL_SCHEME)!=='https')throw new InvalidArgumentException('Invalid url');
+            return $v;
+          }
+          function verify($condition,string $label):void {
+            if(!$condition)throw new RuntimeException($label);
+            echo "PASS $label\n";
+          }
+          $db=new PDO('mysql:host=127.0.0.1;port=3306;dbname=mmt_test;charset=utf8mb4','root','mmt-test-only',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC,PDO::ATTR_EMULATE_PREPARES=>false]);
+          $url='https://www.amazon.com.br/Placa-V%C3%ADdeo/dp/B0DW3L5X9Z?dib='.str_repeat('ab%2F%2B',90).'&linkCode=ll2&tag=0753199-20&linkId=abc&ref_=as_li_ss_tl';
+          $db->exec('CREATE TABLE IF NOT EXISTS tf_manual_offers (url VARCHAR(1500) NOT NULL)');
+          tf_inbox_schema($db);
+          if(($argv[1]??'')==='verify'){
+            $rows=$db->query('SELECT * FROM tf_link_inbox ORDER BY id')->fetchAll();
+            verify(count($rows)===2,'exact URL and ASIN duplicates blocked; distinct short URL retained');
+            verify($rows[0]['url']===$url,'affiliate URL unchanged byte-for-byte');
+            verify($rows[0]['price']==='2279.99','initial price preserved');
+            verify($rows[0]['price_date']==='2026-01-01','capture date preserved');
+            verify($rows[0]['product_name']==='Galax RTX 3050','existing product name preserved');
+            verify(tf_inbox_amazon_asin('https://www.amazon.com.br/gp/product/B0DW3L5X9Z?tag=another')==='B0DW3L5X9Z','alternative path');
+            verify(tf_inbox_amazon_asin('https://example.com/dp/B0DW3L5X9Z')==='','ignore other hosts');
+            verify(tf_inbox_amazon_asin('https://amzn.to/example')==='','shortener not guessed');
+            exit;
+          }
+          $case=$argv[1]??'';
+          $_POST=['store'=>'Amazon','product_name'=>'Galax RTX 3050','links'=>$url,'price'=>'R$2.279,99','price_date'=>'2026-01-01'];
+          if($case==='duplicate')$_POST['price']='1,00';
+          if($case==='asin'){$_POST['links']='https://www.amazon.com.br/gp/product/B0DW3L5X9Z?tag=other-20';$_POST['product_name']='Do not overwrite';}
+          if($case==='short'||$case==='short-duplicate')$_POST['links']='https://amzn.to/testsample';
+          if($case==='manual'){$db->exec("INSERT INTO tf_manual_offers(url) VALUES('https://www.amazon.com.br/dp/B000000001?tag=test-20')");$_POST['links']='https://www.amazon.com.br/gp/product/B000000001?tag=other-20';}
+          if($case==='bad-date'){
+            $_POST['price_date']='2026-02-31';
+            try{tf_inbox_action($db,'inbox_add',[],[],[]);}catch(InvalidArgumentException $e){echo "PASS invalid date rejected\n";exit;}
+            throw new RuntimeException('Invalid date accepted');
+          }
+          tf_inbox_action($db,'inbox_add',[],[],[]);
+          PHP
+          for case in first duplicate asin short short-duplicate manual bad-date verify; do
+            php /tmp/mmt-inbox-test.php "$case"
+          done
