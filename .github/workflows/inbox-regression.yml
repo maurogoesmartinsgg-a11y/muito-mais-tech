@@ -1,0 +1,75 @@
+name: Isolated inbox regression
+on:
+  push:
+    branches: [devops/teste-caixa-links-20261220]
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8
+        env:
+          MYSQL_ROOT_PASSWORD: test-only
+          MYSQL_DATABASE: inbox_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -ptest-only"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and PHP regression
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -l tech-finder/admin/inbox.php
+          php -l tech-finder/admin/inbox-view.php
+          php -l tech-finder/admin/index.php
+          node --check tech-finder/admin/admin.js
+          cat > /tmp/check-inbox.php <<'PHP'
+          <?php
+          require getcwd().'/tech-finder/admin/inbox.php';
+          function check($condition,$message){if(!$condition)throw new RuntimeException($message);}
+          function field($key,$max=255):string{return trim($_POST[$key]??'');}
+          function weburl($v,$local=false):string{if(!filter_var($v,FILTER_VALIDATE_URL)||parse_url($v,PHP_URL_SCHEME)!=='https')throw new InvalidArgumentException('bad url');return $v;}
+          function h($v){return htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');}
+          function token(){}
+          $db=new PDO('mysql:host=127.0.0.1;port=3306;dbname=inbox_test','root','test-only',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+          tf_inbox_schema($db);
+          if(($argv[1]??'')==='add'){
+            $_POST=['store'=>'Teste','product_name'=>'Produto','links'=>'https://example.com/test','price'=>'R$ 1.299,90'];
+            tf_inbox_action($db,'inbox_add',[],[],[]);
+          }
+          if(($argv[1]??'')==='verify'){
+            $rows=$db->query('SELECT * FROM tf_link_inbox')->fetchAll();
+            check(count($rows)===1,'duplicate link');
+            check($rows[0]['price']==='1299.90','stored price');
+            check($rows[0]['product_name']==='Produto','stored name');
+            echo "Database insert and duplicate protection passed\n";exit;
+          }
+          foreach(['1299,90'=>'1299.90','1299.90'=>'1299.90','R$ 1.299,90'=>'1299.90','R$ 1.299,90'=>'1299.90','1.299'=>'1299.00','1,299.90'=>'1299.90','0,01'=>'0.01','1299'=>'1299.00'] as $raw=>$expected){
+            check(tf_inbox_price((string)$raw)===$expected,'price mismatch: '.$raw);
+          }
+          foreach(['0','-99','1,2,3','12 99','12345678','1.23.4','R$','1,999'] as $raw){
+            try{tf_inbox_price($raw);throw new RuntimeException('invalid price accepted: '.$raw);}
+            catch(InvalidArgumentException $e){}
+          }
+          $_SERVER['REQUEST_METHOD']='POST';
+          $_POST=['action'=>'inbox_add','store'=>'Teste & Loja','product_name'=>'Produto "A"','links'=>'https://example.com/test?a=1&b=2','price'=>'invalido'];
+          try{tf_inbox_action($db,'inbox_add',[],[],[]);throw new RuntimeException('invalid price saved');}
+          catch(InvalidArgumentException $e){}
+          check((int)$db->query('SELECT COUNT(*) FROM tf_link_inbox')->fetchColumn()===0,'invalid row inserted');
+          $authorized=true;$inboxCounts=tf_inbox_counts($db);$inboxRows=tf_inbox_rows($db);
+          ob_start();include getcwd().'/tech-finder/admin/inbox-view.php';$html=ob_get_clean();
+          foreach(['Teste &amp; Loja','Produto &quot;A&quot;','https://example.com/test?a=1&amp;b=2','value="invalido"'] as $needle)check(strpos($html,$needle)!==false,'error lost field: '.$needle);
+          echo "PHP price and form retention tests passed\n";
+          PHP
+          php /tmp/check-inbox.php
+          php /tmp/check-inbox.php add
+          php /tmp/check-inbox.php add
+          php /tmp/check-inbox.php verify
