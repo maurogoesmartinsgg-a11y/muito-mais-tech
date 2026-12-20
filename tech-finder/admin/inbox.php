@@ -111,7 +111,11 @@ function tf_inbox_action(PDO $db,string $action,array $all,array $overrides,arra
       $raw=field('price',20);$price=null;$date=null;
       if($raw!==''){
         if(count($links)!==1)throw new InvalidArgumentException('Informe o preço apenas ao cadastrar um link por vez.');
-        if(!preg_match('/^\d{1,7}(?:[.,]\d{1,2})?$/D',$raw)||($price=(float)str_replace(',','.',$raw))<=0)throw new InvalidArgumentException('Preço inválido. Exemplo: 1299,90.');
+        $normalized=preg_replace('/^R\$\s*/u','',$raw);
+        $normalized=preg_replace('/\s+/u','',$normalized);
+        if(preg_match('/^\d{1,3}(?:\.\d{3})+,\d{1,2}$/D',$normalized))$normalized=str_replace('.','',$normalized);
+        elseif(preg_match('/^\d{1,3}(?:,\d{3})+\.\d{1,2}$/D',$normalized))$normalized=str_replace(',','',$normalized);
+        if(!preg_match('/^\d{1,7}(?:[.,]\d{1,2})?$/D',$normalized)||($price=(float)str_replace(',','.',$normalized))<=0)throw new InvalidArgumentException('Preço inválido. Use 1299,90 ou R$ 1.299,90.');
         $date=(new DateTimeImmutable('today',new DateTimeZone('America/Campo_Grande')))->format('Y-m-d');
       }
       foreach($links as $url)weburl(tf_inbox_text($url,1500));
