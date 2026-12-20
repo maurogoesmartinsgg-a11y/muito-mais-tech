@@ -178,7 +178,7 @@ function offer_fields(array $o,string $today):void{?>
   <div class="checks"><label><input name="affiliate" type="checkbox" <?=!isset($o['affiliate'])||$o['affiliate']?'checked':''?>> Link de afiliado</label><label><input name="offer_active" type="checkbox" <?=!isset($o['active'])||$o['active']?'checked':''?>> Oferta publicada</label></div>
 <?php }
 ?>
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Painel Tech Finder | Muito Mais Tech</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="admin.css?v=2"><script src="admin.js?v=2" defer></script></head>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>Painel Tech Finder | Muito Mais Tech</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="admin.css?v=2"><script src="admin.js?v=3" defer></script></head>
 <body><header><a href="/"><img src="/imagens/logo-muito-mais-tech.svg" width="190" height="43" alt="Muito Mais Tech"></a><span>Painel de produtos</span><?php if($authorized):?><form method="post"><?php token();?><input type="hidden" name="action" value="logout"><button class="secondary">Sair</button></form><?php endif;?></header>
 <main>
 <?php if($err):?><div class="alert error" role="alert"><?=h($err)?></div><?php endif;?>
