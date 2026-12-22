@@ -2,7 +2,8 @@
 declare(strict_types=1);
 require dirname(__DIR__).'/manual.php';
 require __DIR__.'/inbox.php';
-require __DIR__.'/awin.php';
+require_once __DIR__.'/awin.php';
+require_once dirname(__DIR__).'/awin-catalog.php';
 ini_set('display_errors','0');
 header('X-Robots-Tag: noindex, nofollow, noarchive');
 header('Cache-Control: no-store, private');
@@ -79,7 +80,7 @@ function save_offer(PDO $db,string $id,int $offerId=0):void{
   }
 }
 $view=isset($_GET['edit'])||($_GET['view']??'')==='products'?'products':(($_GET['view']??'')==='awin'?'awin':'inbox');
-$awinRows=[];
+$awinRows=[];$awinStatus=['total'=>0,'active'=>0,'last_sync'=>null];
 $inboxRows=[];$inboxCounts=['pending'=>0,'ready'=>0,'published'=>0,'archived'=>0];
 $err='';$ready=false;$authorized=false;$base=[];$all=[];$overrides=[];$offers=[];
 $setup=dirname(__DIR__,3).'/techfinder-admin-setup.txt';
@@ -134,7 +135,11 @@ try{
     if($view==='awin'||($_SERVER['REQUEST_METHOD']==='POST'&&strpos($action,'awin_')===0)){
       tf_inbox_schema($db);
       tf_awin_schema($db);
+      if($_SERVER['REQUEST_METHOD']==='POST'&&$action==='awin_sync_full'){
+        $sync=tf_awin_catalog_sync($db);tf_awin_redirect('Catálogo remoto atualizado: '.$sync['active'].' produtos elegíveis.');
+      }
       if($_SERVER['REQUEST_METHOD']==='POST'&&strpos($action,'awin_')===0)tf_awin_action($db,$action,$all);
+      $awinStatus=tf_awin_catalog_status($db);
       $awinRows=$db->query('SELECT inbox_id,payload,imported_at FROM tf_awin_pilot ORDER BY imported_at DESC,inbox_id DESC LIMIT 20')->fetchAll();
     }
     if($view==='inbox'||($_SERVER['REQUEST_METHOD']==='POST'&&strpos($action,'inbox_')===0)){
