@@ -1,5 +1,6 @@
 <?php
 // This view is included by index.php only after authentication.
+if (($authorized??false)!==true) {http_response_code(404);exit;}
 $preview=$_SESSION['awin_preview']??null;
 $sample=is_array($preview)&&time()-($preview['time']??0)<=1800?$preview['products']:[];
 ?>
