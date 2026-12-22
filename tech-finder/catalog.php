@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/manual.php';
+require_once __DIR__.'/awin-catalog.php';
 // Public, read-only product catalog. Database credentials live outside public_html.
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-cache, max-age=0, must-revalidate');
@@ -95,6 +96,7 @@ if (is_readable($configPath)) {
             }
         }
         try { $seed=tf_manual_apply($pdo,$seed); } catch(Throwable $e){error_log('Tech Finder: manual offers unavailable.');}
+        if(!isset($_GET['article'])) { try { $seed=tf_awin_catalog_apply($pdo,$seed); } catch(Throwable $e){error_log('Tech Finder: Awin catalog unavailable.');} }
     } catch(Throwable $e) {
         // Fail closed to a static public catalog; never disclose credentials, paths or SQL errors.
         error_log('Tech Finder: database catalog unavailable.');
