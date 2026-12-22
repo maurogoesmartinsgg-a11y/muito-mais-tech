@@ -4,9 +4,19 @@ if (($authorized??false)!==true) {http_response_code(404);exit;}
 $preview=$_SESSION['awin_preview']??null;
 $sample=is_array($preview)&&time()-($preview['time']??0)<=1800?$preview['products']:[];
 ?>
-<div class="top"><div><h1>Integrações de afiliados</h1><p>KaBuM! via Awin · Piloto de até 20 produtos. Nenhum item será publicado automaticamente.</p></div><a class="button secondary" href="?view=inbox&amp;status=pending">Ver pendências</a></div>
+<div class="top"><div><h1>Integrações de afiliados</h1><p>KaBuM! via Awin · Catálogo automático e piloto de revisão.</p></div><a class="button secondary" href="?view=inbox&amp;status=pending">Ver pendências</a></div>
 <section class="panel">
-  <h2>KaBuM! — Awin</h2>
+  <h2>Catálogo completo — Tech Finder</h2>
+  <p><?=h($awinStatus['active'])?> produtos elegíveis no banco automático. Produtos manuais com o mesmo identificador têm prioridade.</p>
+  <p>Última sincronização UTC: <?=h($awinStatus['last_sync']??'Ainda não sincronizado')?></p>
+  <p>A sincronização inclui novos produtos disponíveis, atualiza preços do feed e oculta itens ausentes. Os 20 registros do piloto permanecem na fila de revisão.</p>
+  <form method="post" action="?view=awin"><?php token();?>
+    <input type="hidden" name="action" value="awin_sync_full">
+    <button type="submit" <?=!is_readable(tf_awin_config_path())?'disabled':''?>>Sincronizar catálogo completo e disponibilizar no Tech Finder</button>
+  </form>
+</section>
+<section class="panel">
+  <h2>KaBuM! — Awin (piloto)</h2>
   <p>Programa 17729 · catálogo 46967 · conta de afiliado 3194314.</p>
   <p>Seleção inicial: até cinco itens por grupo (hardware, computadores, periféricos e celulares). O arquivo de origem nunca é armazenado no repositório.</p>
   <form method="post" action="?view=awin" enctype="multipart/form-data"><?php token();?>
