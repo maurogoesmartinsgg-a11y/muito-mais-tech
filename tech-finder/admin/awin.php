@@ -65,7 +65,7 @@ function tf_awin_text(string $s, int $max): string {
     $s=preg_replace('/[\x00-\x1F\x7F]/u','',$s)??'';
     return mb_substr($s,0,$max,'UTF-8');
 }
-function tf_awin_parse(string $path): array {
+function tf_awin_parse(string $path, bool $complete=false): array {
     if (!is_file($path) || filesize($path)===false || filesize($path)>TF_AWIN_FILE_MAX)
         throw new InvalidArgumentException('Envie CSV ou GZIP de até 12 MB.');
     $magic=file_get_contents($path,false,null,0,2);
@@ -92,7 +92,8 @@ function tf_awin_parse(string $path): array {
             if ($r['merchant_id']!==TF_AWIN_MERCHANT || $r['data_feed_id']!==TF_AWIN_FEED)
                 throw new InvalidArgumentException('O arquivo não pertence ao catálogo Kabum BR (17729 / 46967).');
             $group=explode(' > ',$r['merchant_category'],2)[0];
-            if (!isset($byGroup[$group]) || count($byGroup[$group])>=5 || $r['currency']!=='BRL' || $r['in_stock']!=='1' || $r['is_for_sale']!=='1') continue;
+            if ((!$complete && (!isset($byGroup[$group]) || count($byGroup[$group])>=5)) || $r['currency']!=='BRL' || $r['in_stock']!=='1' || $r['is_for_sale']!=='1') continue;
+            if (!isset($byGroup[$group])) $byGroup[$group]=[];
             $id=$r['merchant_product_id'];$aid=$r['aw_product_id'];$link=$r['aw_deep_link'];$sourceUrl=$r['merchant_deep_link'];
             if (!preg_match('/^\d{1,64}$/D',$id) || !preg_match('/^\d{1,64}$/D',$aid)
                 || tf_awin_identity($link)!=='awin:'.$aid || tf_awin_identity($sourceUrl)!=='kabum:'.$id) continue;
