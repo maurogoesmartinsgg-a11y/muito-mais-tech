@@ -1,7 +1,7 @@
 name: ADMIN Awin pilot checks
 on:
   push:
-    branches: ['admin/awin-kabum-piloto-20261221']
+    branches: ['admin/awin-kabum-piloto-20261221', 'produtos/awin-kabum-catalogo-20261222']
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,7 +30,13 @@ jobs:
           php -l tech-finder/admin/awin.php
           php -l tech-finder/admin/awin-view.php
           php -l tests/awin-pilot.php
+          php -l tech-finder/catalog.php
+          php -l tech-finder/awin-catalog.php
+          php -l tech-finder/jobs/awin-sync.php
+          php -l tests/awin-catalog.php
       - name: Isolated importer and MySQL tests
         env:
           MMT_TEST_DB: '1'
-        run: php tests/awin-pilot.php
+        run: |
+          php tests/awin-pilot.php
+          php tests/awin-catalog.php
