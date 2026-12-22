@@ -29,3 +29,41 @@ A guia inicial do painel autenticado separa os links ainda não pesquisados dos 
 6. Os artigos com `<script src="/tech-finder/article-offers.js?v=1" defer></script>` exibem as fichas publicadas explicitamente vinculadas por caminho de artigo. Nenhum bloco aparece caso a lista esteja vazia. Novos artigos devem incluir esse mesmo script. O comparador permanece independente.
 
 A importação depende de acesso à sessão privada; sem integração, o ChatGPT não lê o banco nem publica fichas pesquisadas diretamente nele. Não compartilhe credenciais.
+
+
+## Integração Awin / KaBuM! (piloto privado)
+
+Na guia **Integrações**, um administrador autenticado pode carregar o CSV ou GZIP
+da Awin. A prévia seleciona até cinco produtos disponíveis por grupo (Hardware,
+Computadores, Periféricos, Celular & Smartphone), no máximo 20. A prévia expira
+após 30 minutos e exige confirmação explícita para inserir pendências.
+O arquivo precisa conter as colunas padrão, recomendadas, marca e disponibilidade.
+O importador exige PHP com zlib e mbstring, CSV UTF-8 separado por vírgula, até
+12 MB compactados/48 MB descompactados. Ajuste os limites PHP de upload/POST
+apenas se necessário e após autorização de DEVOPS.
+
+Para testar a conexão remota **depois da aprovação de implantação**, regenere a
+chave de feed previamente exposta, gere um novo endereço na Awin com
+CSV/vírgula/GZIP e conteúdo adulto desativado e salve somente a URL em
+`techfinder-awin-feed.txt`, fora de public_html, no mesmo diretório de
+`techfinder-private.php`. Restrinja a leitura ao usuário da hospedagem.
+Nunca envie o endereço com a chave, token, senha ou arquivo privado ao GitHub.
+A URL é lida apenas pelo PHP; o download exige cURL, HTTPS para productdata.awin.com
+e não segue redirecionamentos. Use **Baixar e gerar prévia do feed** para testar.
+O token de acesso pessoal não é necessário para o download deste Data Feed.
+A integração remota ainda não verifica disponibilidade em tempo real.
+
+**Importar para revisão** cria somente pendências em `tf_link_inbox` e metadados
+em `tf_awin_pilot` (tabela nova, privada). A importação é transacional e ignora
+URLs, IDs Awin e códigos KaBuM detectáveis em registros existentes. O limite é
+20 registros de piloto no total, inclusive importações repetidas. Os valores
+do feed ficam nos metadados de revisão, não são registrados como cotações
+verificadas, porque este catálogo não informou data da atualização do preço.
+Não altera fichas, ofertas manuais, catálogo.json, catálogo público nem artigos.
+Produtos permanecem pendentes até revisão e publicação explicitamente separadas.
+Não há vinculação automática entre variantes de lojas distintas.
+
+O piloto não configura cron, atualização automática de estoque/preços nem
+publicação. Essas etapas dependem de validação e autorização posterior. Faça backup
+do banco antes de eventual deploy e teste em banco isolado. Não rode testes de
+integração contra o banco de produção.

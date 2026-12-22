@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require dirname(__DIR__).'/manual.php';
 require __DIR__.'/inbox.php';
+require __DIR__.'/awin.php';
 ini_set('display_errors','0');
 header('X-Robots-Tag: noindex, nofollow, noarchive');
 header('Cache-Control: no-store, private');
@@ -77,7 +78,8 @@ function save_offer(PDO $db,string $id,int $offerId=0):void{
     $q=$db->prepare('INSERT INTO tf_manual_offers(store,url,price,price_date,condition_label,affiliate,active,product_id) VALUES(?,?,?,?,?,?,?,?)');$q->execute([...$values,$id]);
   }
 }
-$view=isset($_GET['edit'])||($_GET['view']??'')==='products'?'products':'inbox';
+$view=isset($_GET['edit'])||($_GET['view']??'')==='products'?'products':(($_GET['view']??'')==='awin'?'awin':'inbox');
+$awinRows=[];
 $inboxRows=[];$inboxCounts=['pending'=>0,'ready'=>0,'published'=>0,'archived'=>0];
 $err='';$ready=false;$authorized=false;$base=[];$all=[];$overrides=[];$offers=[];
 $setup=dirname(__DIR__,3).'/techfinder-admin-setup.txt';
@@ -129,6 +131,12 @@ try{
     }
     $offers=tf_manual_read_offers($db);
     $inboxCategories=array_values(array_unique(array_merge(array_column($all,'category'),['Computadores','Gabinetes','HDs','Headsets','Acessórios'])));
+    if($view==='awin'||($_SERVER['REQUEST_METHOD']==='POST'&&strpos($action,'awin_')===0)){
+      tf_inbox_schema($db);
+      tf_awin_schema($db);
+      if($_SERVER['REQUEST_METHOD']==='POST'&&strpos($action,'awin_')===0)tf_awin_action($db,$action,$all);
+      $awinRows=$db->query('SELECT inbox_id,payload,imported_at FROM tf_awin_pilot ORDER BY imported_at DESC,inbox_id DESC LIMIT 20')->fetchAll();
+    }
     if($view==='inbox'||($_SERVER['REQUEST_METHOD']==='POST'&&strpos($action,'inbox_')===0)){
       tf_inbox_schema($db);
       if($_SERVER['REQUEST_METHOD']==='POST'&&strpos($action,'inbox_')===0)tf_inbox_action($db,$action,$all,$overrides,$inboxCategories);
@@ -189,8 +197,8 @@ function offer_fields(array $o,string $today):void{?>
 <?php else:?><p>O painel está protegido e ainda não foi ativado. Configure o acesso privado na hospedagem.</p><?php endif;?>
 <a href="/">Voltar ao portal</a></section>
 <?php else:?>
-<nav class="admin-tabs" aria-label="Seções"><a href="?view=inbox" <?= $view==='inbox'?'aria-current="page"':''?>>Caixa de entrada de links</a><a href="?view=products" <?= $view==='products'?'aria-current="page"':''?>>Produtos e ofertas</a></nav>
-<?php if($view==='inbox'){require __DIR__.'/inbox-view.php';}else{?>
+<nav class="admin-tabs" aria-label="Seções"><a href="?view=inbox" <?= $view==='inbox'?'aria-current="page"':''?>>Caixa de entrada de links</a><a href="?view=products" <?= $view==='products'?'aria-current="page"':''?>>Produtos e ofertas</a><a href="?view=awin" <?= $view==='awin'?'aria-current="page"':''?>>Integrações</a></nav>
+<?php if($view==='inbox'){require __DIR__.'/inbox-view.php';}elseif($view==='awin'){require __DIR__.'/awin-view.php';}else{?>
 <div class="top"><div><h1>Produtos e ofertas</h1><p>Cadastre um produto uma vez e adicione links de diferentes lojas.</p></div><a class="button secondary" href="/#tech-finder" target="_blank" rel="noopener">Ver comparador ↗</a></div>
 <div class="stats"><div><strong><?=count($all)?></strong><span>Produtos</span></div><div><strong><?=count($offers)?></strong><span>Ofertas cadastradas</span></div><div><strong><?=count(array_filter($offers,static function($o){return (bool)$o['active'];}))?></strong><span>Ofertas ativas</span></div></div>
 <div class="layout"><aside class="panel"><div class="asidehead"><h2>Catálogo</h2><a class="button" href="?view=products">+ Novo</a></div><input id="filter" type="search" placeholder="Pesquisar produto ou categoria" aria-label="Pesquisar produtos"><div class="product-list" id="product-list">
@@ -226,3 +234,4 @@ function offer_fields(array $o,string $today):void{?>
 <?php }?>
 <?php endif;?>
 </main></body></html>
+
