@@ -67,3 +67,20 @@ O piloto não configura cron, atualização automática de estoque/preços nem
 publicação. Essas etapas dependem de validação e autorização posterior. Faça backup
 do banco antes de eventual deploy e teste em banco isolado. Não rode testes de
 integração contra o banco de produção.
+
+
+## Catálogo completo Awin / KaBuM! (após aprovação)
+
+A tabela separada `tf_awin_catalog` contém somente itens automáticos do feed remoto configurado.
+Sincronize no painel autenticado (botão **Sincronizar catálogo completo**) ou agende diariamente
+o script CLI `tech-finder/jobs/awin-sync.php` no cron da Hostinger usando o PHP da hospedagem
+e o caminho absoluto do arquivo. O script não responde a chamadas web. Não inclua a URL secreta no cron.
+A sincronização exige um snapshot válido, de pelo menos 100 produtos; uma queda superior a 30%
+em relação ao último inventário ativo é bloqueada para revisão. Dados anteriores não são apagados.
+Itens ausentes em um snapshot válido são desativados; novos itens disponíveis entram automaticamente.
+Preços são os valores informados pelo feed, com data da consulta, nunca confirmados diretamente na loja.
+Após 48 horas sem atualização, o preço automático não aparece na busca por orçamento.
+A origem, EAN e MPN são exibidos quando informados, sem inventar especificações ou compatibilidade.
+O catálogo público suprime duplicatas por URL ou IDs detectáveis e não altera ofertas manuais,
+pendências do piloto ou artigos. Variações diferentes não são combinadas automaticamente. 
+Teste o cron em ambiente isolado e verifique a primeira sincronização e a contagem pública.
