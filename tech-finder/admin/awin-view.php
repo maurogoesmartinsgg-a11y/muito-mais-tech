@@ -61,3 +61,5 @@ $sample=is_array($preview)&&time()-($preview['time']??0)<=1800?$preview['product
   <?php endforeach;?>
   <a class="button secondary" href="?view=inbox&amp;status=pending">Abrir caixa de entrada de links</a>
 </section>
+
+<?php require __DIR__.'/shopee-feed-review.php'; ?>
