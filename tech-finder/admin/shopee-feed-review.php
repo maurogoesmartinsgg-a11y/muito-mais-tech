@@ -12,6 +12,16 @@ function mmt_shopee_origin($url): ?array {
 function mmt_shopee_link($url): bool {
     return is_string($url)&&strlen($url)<=1500&&filter_var($url,FILTER_VALIDATE_URL)&&parse_url($url,PHP_URL_SCHEME)==='https'&&parse_url($url,PHP_URL_HOST)==='s.shopee.com.br'&&parse_url($url,PHP_URL_USER)===null&&parse_url($url,PHP_URL_PORT)===null;
 }
+function\x20mmt_shopee_image($url):\x20?string\x20{
+\x20\x20\x20\x20if(!is_string($url)||strlen($url)>2000||preg_match('/[\x00-\x20\x7f]/',$url)||!filter_var($url,FILTER_VALIDATE_URL))return\x20null;
+\x20\x20\x20\x20$p=parse_url($url);
+\x20\x20\x20\x20if(!is_array($p)||($p['scheme']??'')!=='https'||isset($p['user'])||isset($p['pass'])||isset($p['port']))return\x20null;
+\x20\x20\x20\x20$host=strtolower($p['host']??'');
+\x20\x20\x20\x20foreach(['susercontent.com','shopeemobile.com','shopee.com.br']\x20as\x20$domain){
+\x20\x20\x20\x20\x20\x20\x20\x20if($host===$domain||substr($host,-strlen('.'.$domain))==='.'\x20.\x20$domain)return\x20$url;
+\x20\x20\x20\x20}
+\x20\x20\x20\x20return\x20null;
+}
 function mmt_shopee_feed_import(): void {
     $root=dirname(__DIR__,3);$path=$root.'/shopee-review-affiliate-20261223.json';
     if(!is_file($path)||is_link($path)||(fileperms($path)&0077)!==0)throw new RuntimeException('Arquivo privado indisponível.');
@@ -62,7 +72,10 @@ try{$shopeeRows=$db->query("SELECT p.payload,p.inbox_id,i.status,i.price,i.price
 <details class="offer"><summary><?=h($p['name']??'')?> · #<?=h($row['inbox_id'])?> · <?=h($row['status'])?></summary>
 <p>Preço do feed: R$ <?=h(number_format((float)($row['price']??0),2,',','.'))?> · <?=h($row['price_date']??'')?></p>
 <p>Loja: <?=h($p['seller']??'')?> · ID: <?=h($p['item_id']??'')?></p>
-<?php if(mmt_shopee_link($p['url']??null)):?><p><a href="<?=h($p['url'])?>" target="_blank" rel="noopener noreferrer sponsored">Link de afiliado Shopee</a></p><?php endif;?>
+<?php $image=mmt_shopee_image($p['image']??null); $source=$p['source']??null; $validOrigin=mmt_shopee_origin($source); ?>
+<?php if($image!==null):?><p><img src="<?=h($image)?>" alt="<?=h($p['name']??'Produto Shopee')?>" width="180" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer"></p><?php else:?><p>Imagem ausente ou endereço não reconhecido — revisar antes de publicar.</p><?php endif;?>
+<?php if($validOrigin):?><p><a href="<?=h($source)?>" target="_blank" rel="noopener noreferrer">Conferir anúncio original</a></p><?php endif;?>
+<?php if(mmt_shopee_link($p['url']??null)):?><p><a href="<?=h($p['url'])?>" target="_blank" rel="noopener noreferrer sponsored">Link de afiliado Shopee</a></p><p>Link no formato esperado; confira se leva ao mesmo produto. A atribuição da comissão depende da Shopee.</p><?php else:?><p>Link de afiliado ausente ou inválido — não publicar.</p><?php endif;?>
 </details>
 <?php endforeach;?>
 <a class="button secondary" href="?view=inbox&amp;status=pending">Revisar na caixa de entrada</a>
