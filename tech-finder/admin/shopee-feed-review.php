@@ -12,15 +12,15 @@ function mmt_shopee_origin($url): ?array {
 function mmt_shopee_link($url): bool {
     return is_string($url)&&strlen($url)<=1500&&filter_var($url,FILTER_VALIDATE_URL)&&parse_url($url,PHP_URL_SCHEME)==='https'&&parse_url($url,PHP_URL_HOST)==='s.shopee.com.br'&&parse_url($url,PHP_URL_USER)===null&&parse_url($url,PHP_URL_PORT)===null;
 }
-function\x20mmt_shopee_image($url):\x20?string\x20{
-\x20\x20\x20\x20if(!is_string($url)||strlen($url)>2000||preg_match('/[\x00-\x20\x7f]/',$url)||!filter_var($url,FILTER_VALIDATE_URL))return\x20null;
-\x20\x20\x20\x20$p=parse_url($url);
-\x20\x20\x20\x20if(!is_array($p)||($p['scheme']??'')!=='https'||isset($p['user'])||isset($p['pass'])||isset($p['port']))return\x20null;
-\x20\x20\x20\x20$host=strtolower($p['host']??'');
-\x20\x20\x20\x20foreach(['susercontent.com','shopeemobile.com','shopee.com.br']\x20as\x20$domain){
-\x20\x20\x20\x20\x20\x20\x20\x20if($host===$domain||substr($host,-strlen('.'.$domain))==='.'\x20.\x20$domain)return\x20$url;
-\x20\x20\x20\x20}
-\x20\x20\x20\x20return\x20null;
+function mmt_shopee_image($url): ?string {
+    if(!is_string($url)||strlen($url)>2000||preg_match('/[\x00-\x20\x7f]/',$url)||!filter_var($url,FILTER_VALIDATE_URL))return null;
+    $p=parse_url($url);
+    if(!is_array($p)||($p['scheme']??'')!=='https'||isset($p['user'])||isset($p['pass'])||isset($p['port']))return null;
+    $host=strtolower($p['host']??'');
+    foreach(['susercontent.com','shopeemobile.com','shopee.com.br'] as $domain){
+        if($host===$domain||substr($host,-strlen('.'.$domain))==='.' . $domain)return $url;
+    }
+    return null;
 }
 function mmt_shopee_feed_import(): void {
     $root=dirname(__DIR__,3);$path=$root.'/shopee-review-affiliate-20261223.json';
