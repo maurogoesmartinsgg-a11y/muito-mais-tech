@@ -23,3 +23,7 @@
 .tfq [hidden],.tfq-entry [hidden]{display:none!important}.tfq-status:empty{display:none}.tfq-status{color:var(--q-muted);margin:10px 0}.tfq-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .tfq-advanced{margin:12px 0}.tfq :focus-visible,.tfq-entry :focus-visible{outline:2px solid var(--q-green);outline-offset:3px}
 @media(max-width:650px){.tfq-phone{grid-template-columns:1fr;padding:9px;gap:6px}.tfq-phone img{height:100px}.tfq-phone strong{font-size:1rem}.tfq-search>div{flex-wrap:wrap}.tfq-search input{flex-basis:160px}.tfq-priority button{flex-basis:82px;padding:8px}.tfq-catalog-list{grid-template-columns:1fr}.tfq-offer{padding:9px 5px}}
+/* Override the portal's generic anchor color on purchase buttons. */
+.tfa-page .tfq a.tfq-offer,.tfa-page .tfq a.tfq-offer:visited,.tfa-page .tfq a.tfq-offer:hover{color:#072014;background:#46ef90}
+.tfq-catalog-guide{display:block;margin:10px 0;padding:12px;border:1px solid #385846;border-radius:9px;background:#1b3b29;color:#a8f8c1!important;text-decoration:none;font-weight:650}
+#tech-finder:has(.tfq-entry){align-self:start}
