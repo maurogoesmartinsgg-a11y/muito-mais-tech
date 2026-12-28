@@ -1,0 +1,83 @@
+(function(){
+'use strict';
+const money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const norm=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const validPrice=n=>typeof n==='number'&&Number.isFinite(n)&&n>0;
+const safeUrl=s=>{try{const u=new URL(s,location.origin);return u.protocol==='https:'||u.origin===location.origin?u.href:''}catch{return ''}};
+const node=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const addLink=(parent,label,url,affiliate)=>{if(!safeUrl(url))return;const a=node('a',label,'tfa-action');a.href=safeUrl(url);a.target='_blank';a.rel='noopener noreferrer'+(affiliate?' sponsored':'');parent.append(a)};
+const formatDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'')?s.split('-').reverse().join('/'):'data não informada';
+const curated=[
+{id:'editorial-poco-x7-pro-8-256',name:'POCO X7 Pro — 8 GB / 256 GB',category:'Celulares',image:'/tech-finder/poco-x7-pro-ilustracao.webp',uses:['Jogos','Economia'],price:2850,priceDate:'2026-12-25',offer:'https://meli.la/2thd1Re',affiliate:true,condition:'Preço informado pelo editor • Mercado Livre',editorial:'x7'},
+{id:'editorial-poco-x8-pro-8-256',name:'POCO X8 Pro — 8 GB / 256 GB',category:'Celulares',image:'/tech-finder/poco-x8-pro-ilustracao.webp',uses:['Jogos','Bateria'],price:3455.53,priceDate:'2026-12-25',offer:'https://meli.la/2tejtSr',affiliate:true,condition:'Preço informado pelo editor • Mercado Livre',editorial:'x8'}
+];
+const modes={choose:'Quero comprar',upgrade:'Quero fazer upgrade',compare:'Estou entre dois produtos',offer:'Encontrei uma oferta'};
+const priceFor=p=>validPrice(p?.price)?p.price:null;
+const eligible=(p,budget)=>validPrice(priceFor(p))&&(!budget||p.price<=budget);
+const track=(event,props={})=>{if(Array.isArray(window.dataLayer))window.dataLayer.push({event,...props})};
+let catalogRequest;
+function loadCatalog(){
+ if(!catalogRequest)catalogRequest=(async()=>{for(const url of ['/tech-finder/catalog.php?v=3','/tech-finder/catalog.json?v=1']){try{const r=await fetch(url,{credentials:'same-origin',cache:'no-cache',signal:AbortSignal.timeout?AbortSignal.timeout(7000):undefined});if(r.ok){const d=await r.json();if(Array.isArray(d.products))return d.products.filter(p=>p.id&&p.name&&p.category)}}catch{}}return []})();
+ return catalogRequest;
+}
+function render(root){
+ const pilot=root.dataset.context==='poco', query=new URLSearchParams(location.search);
+ let mode=pilot?'compare':Object.hasOwn(modes,query.get('modo'))?query.get('modo'):'choose',products=pilot?curated:[],ready=pilot;
+ root.replaceChildren();
+ root.append(node('div','TECH FINDER','tfa-kicker'),node('h2',pilot?'Qual POCO faz mais sentido para você?':'Qual é sua próxima escolha?'),node('p',pilot?'Personalize a comparação pelo orçamento e pela sua prioridade.':'Conte o que você precisa e receba uma orientação com os dados disponíveis.'));
+ const choices=node('div',undefined,'tfa-choices');root.append(choices);
+ const form=node('form'),fields=node('div',undefined,'tfa-fields'),status=node('p','','tfa-status'),result=node('section',undefined,'tfa-result');
+ status.setAttribute('role','status');result.hidden=true;result.setAttribute('aria-live','polite');result.tabIndex=-1;
+ const submit=node('button','Analisar minha decisão','tfa-action');submit.type='submit';form.append(fields,submit,status);root.append(form,result);
+ const f=(label,type,options)=>{let l=node('label',label),i=node(type==='select'?'select':'input');if(type!=='select')i.type=type;if(options)for(const [v,t] of options){const o=node('option',t);o.value=v;i.append(o)}l.append(i);fields.append(l);return i};
+ const number=(label,placeholder,required=false)=>{let i=f(label,'number');i.min='0';i.max='1000000';i.step='.01';i.placeholder=placeholder;i.required=required;return i};
+ const category=f('Categoria','select');const search=f('Buscar modelo (opcional)','search');search.placeholder='Ex.: POCO, Ryzen, PS5';
+ const first=f('Produto','select'),second=f('Segundo produto','select');
+ const purpose=f('O que mais importa?','select',[['','Equilíbrio geral'],['Jogos','Jogos'],['Bateria','Bateria e autonomia'],['Economia','Economizar'],['Fotos e vídeos','Fotos e vídeos'],['Estudo e trabalho','Estudo e trabalho']]);
+ const current=f('Equipamento atual (opcional)','text');current.placeholder='Informe o modelo exato';
+ const budget=number('Quanto pode gastar (R$)?','Ex.: 3200'),resale=number('Valor esperado na revenda (R$)','Ex.: 500'),offer=number('Preço que encontrou (R$)','Ex.: 3000');
+ function setVisible(input,show){input.parentElement.hidden=!show;input.disabled=!show}
+ function options(select,items,old,placeholder){select.replaceChildren();let p=node('option',placeholder);p.value='';select.append(p);for(const [id,label] of items){const o=node('option',label);o.value=id;select.append(o)}if(items.some(([id])=>id===old))select.value=old}
+ function refreshCategories(){const cats=[...new Set(products.map(p=>p.category))].sort((a,b)=>a.localeCompare(b,'pt-BR'));options(category,cats.map(c=>[c,c]),pilot?'Celulares':category.value,'Selecione uma categoria');if(!category.value&&cats.includes('Celulares'))category.value='Celulares'}
+ function candidates(){const q=norm(search.value);return products.filter(p=>p.category===category.value&&(!q||norm(p.name+' '+(p.brand||'')).includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))}
+ function refreshModels(){const list=candidates();const pairs=list.slice(0,150).map(p=>[p.id,p.name]);options(first,pairs,first.value,'Selecione o modelo');options(second,pairs,second.value,'Selecione outro modelo');if(pilot){if(!first.value)first.value=curated[0].id;if(!second.value)second.value=curated[1].id}status.textContent=list.length>150?'Refine a busca para ver outros modelos.':''}
+ function updateMode(next,userAction=false){mode=next;for(const b of choices.children)b.setAttribute('aria-pressed',String(b.dataset.mode===mode));setVisible(first,pilot||mode!=='choose');setVisible(second,mode==='compare');setVisible(current,mode==='upgrade');setVisible(resale,mode==='upgrade');setVisible(offer,mode==='offer');setVisible(purpose,mode!=='offer');setVisible(budget,mode!=='offer');setVisible(search,!pilot);setVisible(category,!pilot);offer.required=mode==='offer';result.hidden=true;submit.disabled=!ready;if(userAction)track('tf_advisor_start',{mode,context:pilot?'poco':'comparativos'})}
+ for(const [key,label] of Object.entries(modes)){const b=node('button',label,'tfa-choice');b.type='button';b.dataset.mode=key;b.addEventListener('click',()=>updateMode(key,true));choices.append(b)}
+ category.addEventListener('change',refreshModels);search.addEventListener('input',refreshModels);
+ form.addEventListener('input',()=>{result.hidden=true});
+ function appendCard(p){const card=node('div',undefined,'tfa-option');const imgUrl=safeUrl(p.image);if(imgUrl){const img=node('img');img.src=imgUrl;img.alt='Imagem de referência de '+p.name;img.loading='lazy';img.addEventListener('error',()=>img.remove(),{once:true});card.append(img)}card.append(node('h3',p.name),node('strong',priceFor(p)?money(p.price):'Preço não informado'),node('p',(p.condition||'Preço de referência')+' · '+formatDate(p.priceDate)));if(Array.isArray(p.offers)&&p.offers.length){for(const o of p.offers.slice(0,5)){const row=node('p',(o.store||'Loja')+' · '+(validPrice(o.price)?money(o.price):'Consultar preço')+' · '+formatDate(o.priceDate));card.append(row);addLink(card,'Ver oferta',o.url,o.affiliate)}}else addLink(card,'Consultar oferta',p.offer,p.affiliate);return card}
+ function display(title,lines,items){result.replaceChildren(node('h3',title));const ul=node('ul');for(const line of lines)ul.append(node('li',line));result.append(ul);if(items.length){const grid=node('div',undefined,'tfa-options');for(const p of items)grid.append(appendCard(p));result.append(grid)}result.append(node('small','Preços de referência, não cotações ao vivo. Confira versão, estoque, garantia, condição e frete na loja. Links de afiliado podem gerar comissão. Não atribuímos desempenho sem dados técnicos.'));result.hidden=false;result.focus({preventScroll:true});result.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});track('tf_advisor_complete',{mode,context:pilot?'poco':'comparativos'})}
+ form.addEventListener('submit',e=>{
+ e.preventDefault();track('tf_advisor_submit',{mode,context:pilot?'poco':'comparativos'});const b=budget.value===''?0:Number(budget.value),r=resale.value===''?0:Number(resale.value),a=products.find(p=>p.id===first.value),other=products.find(p=>p.id===second.value),price=Number(offer.value);
+ status.textContent='';
+ if(!ready)return;
+ if(mode==='choose'){
+ let pool=candidates().filter(p=>eligible(p,b));if(!pool.length){display('Nenhum preço de referência atende aos filtros',['Tente outro orçamento ou modelo. Produtos sem preço ficam fora desta análise.'],[]);return}
+ let relevant=purpose.value&&purpose.value!=='Economia'?pool.filter(p=>p.uses?.some(u=>norm(u)===norm(purpose.value))):pool;
+ const matched=relevant.length>0;if(!matched)relevant=pool;relevant.sort((a,b)=>a.price-b.price);
+ if(pilot&&purpose.value==='Bateria'&&eligible(curated[1],b)){display('POCO X8 Pro merece atenção para autonomia',['A versão global tem 6.500 mAh contra 6.000 mAh do X7 Pro. Capacidade nominal não garante autonomia em uso real.','O modelo custa '+money(curated[1].price-curated[0].price)+' a mais nas referências.'],[curated[1],curated[0]]);return}
+ display('Opções que cabem no seu orçamento',[matched?'Ordenadas por menor preço de referência, com os perfis de uso cadastrados quando disponíveis.':'Não há perfil de uso cadastrado para sua prioridade; estas são opções pelo preço, não um ranking de qualidade.','Confira especificações e testes antes de decidir.'],relevant.slice(0,4));return
+ }
+ if(!a||(mode==='compare'&&(!other||other.id===a.id))){status.textContent='Selecione '+(mode==='compare'?'dois produtos diferentes.':'um produto.');return}
+ if(mode==='offer'){
+ if(!validPrice(price)){status.textContent='Informe um preço maior que zero.';return}
+ if(!priceFor(a)){display('Ainda não há preço de referência',['Não é possível avaliar o desconto com segurança. Compare a mesma versão e condição em outras lojas.'],[a]);return}
+ const gap=price-a.price;display(gap<0?'Oferta abaixo da referência':gap>0?'Oferta acima da referência':'Oferta igual à referência',[money(Math.abs(gap))+' '+(gap<0?'abaixo':gap>0?'acima':'de diferença em relação')+' do preço registrado em '+formatDate(a.priceDate)+'.','Isso não comprova desconto real ou segurança do vendedor.'],[a]);return
+ }
+ if(mode==='upgrade'){
+ if(!priceFor(a)){display('Falta o preço do novo equipamento',['Não é possível calcular o investimento.'],[a]);return}
+ const net=Math.max(0,a.price-r);let lines=['Custo líquido estimado: '+money(net)+'.',b?(net<=b?'Cabe no orçamento se a revenda ocorrer pelo valor informado.':'Faltam '+money(net-b)+' para caber no orçamento.'):'Informe um orçamento para avaliar se cabe no bolso.','A revenda é uma estimativa sua; não é uma avaliação garantida.','Não calculamos ganho de desempenho sem identificar e validar seu modelo atual.'];
+ if(pilot&&a.editorial==='x8'&&/poco\s*x7\s*pro/i.test(current.value))lines.push('Para quem já tem o X7 Pro, compare ganhos em jogos e autonomia antes de gastar; a troca não é automática.');
+ display('Seu plano de upgrade',lines,[a]);return
+ }
+ const items=[a,other];let lines=[];const usable=items.filter(p=>eligible(p,b));if(b&&!usable.length)lines.push('Nenhum dos dois tem preço registrado dentro do orçamento. Considere outra oferta ou adiar.');
+ if(items.every(p=>priceFor(p))){const sorted=[...items].sort((a,b)=>a.price-b.price);lines.push(sorted[0].name+' custa '+money(sorted[1].price-sorted[0].price)+' a menos nas referências registradas.');}else lines.push('Não há dois preços de referência para calcular a diferença.');
+ if(pilot){const x7=curated[0],x8=curated[1];let suggested=usable.length===1?usable[0]:usable.length===2?(['Fotos e vídeos','Estudo e trabalho'].includes(purpose.value)?null:purpose.value==='Bateria'?x8:x7):null;if(!suggested&&usable.length===2)lines.push('Não há dados revisados suficientes para recomendar um vencedor pela prioridade escolhida.');if(suggested){lines.unshift('Opção a avaliar primeiro: '+suggested.name+'.');if(purpose.value==='Bateria')lines.push('O X8 Pro tem maior capacidade nominal de bateria (6.500 vs 6.000 mAh) e carga de 100 W vs 90 W.');else if(purpose.value==='Jogos')lines.push('Os testes publicados mostram desempenho próximo em vários jogos; o X8 Pro é mais recente, mas verifique o ganho no seu jogo.');else if(purpose.value==='Fotos e vídeos')lines.push('Não há evidência suficiente para eleger um vencedor por câmera; compare amostras de fotos.');else lines.push('A economia favorece o X7 Pro quando as necessidades são atendidas.');}}
+ else lines.push('Compare mesma condição, configuração e data. Sem critérios técnicos revisados para este par, não elegemos um vencedor geral.');
+ display('Sua comparação personalizada',lines,items);
+ });
+ refreshCategories();refreshModels();updateMode(mode);
+ if(!pilot){submit.disabled=true;status.textContent='Carregando catálogo…';loadCatalog().then(data=>{products=data;ready=true;refreshCategories();refreshModels();submit.disabled=!products.length;if(!products.length)status.textContent='Catálogo indisponível. Tente novamente ou leia os comparativos.'})}
+}
+document.querySelectorAll('[data-tfa-advisor]').forEach(render);
+})();

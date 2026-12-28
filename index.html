@@ -14,14 +14,14 @@
 .hero-side-illustrated .hero-card-content{position:relative;z-index:1}
 .hero-side-illustrated .hero-card h3{color:#f7fff9;text-shadow:0 1px 4px #000}
 .hero-side-illustrated .hero-card p{color:#d4e5da;text-shadow:0 1px 3px #000}
-</style></head><body><header class="site-header">
+</style><link rel="stylesheet" href="/tech-finder/advisor.css?v=1"></head><body><header class="site-header">
 <div class="nav-inner">
 <a class="brand" href="/" aria-label="Muito Mais Tech - início"><img src="/imagens/logo-muito-mais-tech.svg" alt="Muito Mais Tech" width="190" height="43" style="width:190px;max-width:100%;height:auto;display:block"></a>
 
 <nav class="nav-links" aria-label="Navegação Principal">
 <a href="/ebooks/">E-books</a>
 <a href="/#tutoriais">Tutoriais</a>
-<a href="/#novidades">Novidades</a><a href="/celulares/">Celulares</a>
+<a href="/#novidades">Novidades</a><a href="/celulares/">Celulares</a><a href="/comparativos/">Tech Finder</a>
 </nav>
 
 <div class="nav-actions">
@@ -34,7 +34,7 @@
 <div class="mobile-bar">
 <a href="/ebooks/">E-books</a>
 <a href="/#tutoriais">Tutoriais</a>
-<a href="/#novidades">Novidades</a><a href="/celulares/">Celulares</a>
+<a href="/#novidades">Novidades</a><a href="/celulares/">Celulares</a><a href="/comparativos/">Tech Finder</a>
 </div>
 </header><main id="home-page">
 <section class="hero">
@@ -43,9 +43,14 @@
 <div class="hero-grid" id="hero-container">
 <section id="tech-finder" class="tf-hero" aria-labelledby="tf-title">
 <div class="tf-top"><div class="tf-label"><span class="tf-signal"></span> TECH FINDER</div><span id="tf-count" class="tf-count" aria-live="polite">Catálogo de tecnologia</span></div>
-<h2 id="tf-title">Encontre a tecnologia certa.</h2>
-<p>Compare modelos lado a lado ou encontre produtos que cabem no seu orçamento.</p>
-<div class="tf-modes" role="group" aria-label="Modo de pesquisa"><button type="button" class="tf-mode" data-mode="budget" aria-pressed="true">Encontrar por orçamento</button><button type="button" class="tf-mode" data-mode="compare" aria-pressed="false">Comparar produtos</button></div>
+<h2 id="tf-title">Vai comprar tecnologia? Vamos ajudar você a escolher.</h2><p>Encontre a melhor decisão para seu orçamento e suas necessidades.</p>
+<div id="tfa-home-entry" class="tfa-entry"><div class="tfa-choices">
+<a class="tfa-choice" href="/comparativos/?modo=choose#assistente"><strong>Quero comprar</strong><small>Encontre opções para meu orçamento.</small></a>
+<a class="tfa-choice" href="/comparativos/?modo=upgrade#assistente"><strong>Quero fazer upgrade</strong><small>Planeje quanto investir na troca.</small></a>
+<a class="tfa-choice" href="/comparativos/?modo=compare#assistente"><strong>Estou entre dois produtos</strong><small>Compare preços e critérios de compra.</small></a>
+<a class="tfa-choice" href="/comparativos/?modo=offer#assistente"><strong>Encontrei uma oferta</strong><small>Veja como o preço se compara à referência.</small></a>
+</div><a class="tfa-secondary" href="/comparativos/">Ver artigos comparativos →</a></div>
+<details id="tfa-legacy-search"><summary class="tfa-secondary" style="cursor:pointer;color:#46ef90;margin-top:12px">Pesquisar diretamente no catálogo de ofertas</summary><div class="tf-modes" role="group" aria-label="Modo de pesquisa"><button type="button" class="tf-mode" data-mode="budget" aria-pressed="true">Encontrar por orçamento</button><button type="button" class="tf-mode" data-mode="compare" aria-pressed="false">Comparar produtos</button></div>
 <form id="tf-form">
 <div class="tf-field"><label for="tf-category">O que você procura?</label><select id="tf-category" disabled><option>Carregando categorias…</option></select></div>
 <div id="tf-budget-fields" class="tf-fields">
@@ -60,7 +65,7 @@
 </div>
 <button id="tf-submit" type="submit" disabled>Encontrar produtos <span aria-hidden="true">→</span></button>
 <p id="tf-message" role="status" aria-live="polite"></p>
-</form><noscript>Ative o JavaScript para utilizar o comparador.</noscript>
+</form></details><noscript>Ative o JavaScript para utilizar o comparador.</noscript>
 </section>
 <div class="hero-side hero-side-illustrated">
 <a class="hero-card" href="/ebooks/">
@@ -88,14 +93,14 @@
 </div>
 
 <!-- Filtros alinhados às categorias do blog -->
-<div class="filter-pills" id="filtros-container">
+<div class="filter-pills" id="filtros-container"><button onclick="filtrarCategoria('Tech Finder')">Tech Finder</button>
 <button class="selected" onclick="filtrarCategoria('Todos')">Todos</button>
 <button onclick="filtrarCategoria('Tutoriais')">Tutoriais</button>
 <button onclick="filtrarCategoria('Novidades')">Novidades</button>
 <button onclick="filtrarCategoria('Celulares')">Celulares</button><button onclick="irParaSecao('ebooks')">E-books</button>
 </div>
 
-<div class="article-grid" id="grid-artigos">
+<div class="article-grid" id="grid-artigos"><a class="article-card" href="/poco-x7-pro-vs-poco-x8-pro/"><div class="card-media"><img src="/tech-finder/poco-x8-pro-ilustracao.webp" alt="Ilustração de smartphone POCO" loading="lazy"><span class="badge">Tech Finder</span></div><div class="card-body"><div class="card-cat">Tech Finder</div><h3>POCO X7 Pro vs POCO X8 Pro: qual vale mais a pena em 2027?</h3><p>Compare jogos, bateria e preços e personalize sua decisão de compra.</p><div class="card-foot"><span>Muito Mais Tech</span><span>Leia o comparativo</span></div></div></a>
 <a class="article-card" href="/como-formatar-pc-2027/"><div class="card-media"><img src="/imagens/como-formatar-pc-2027-capa.webp" width="1200" height="675" alt="Computador de mesa e pendrive para formatação do Windows" decoding="async" loading="lazy"><span class="badge">Tutoriais</span></div><div class="card-body"><div class="card-cat">Tutoriais</div><h3>Como formatar PC em 2027: passo a passo seguro para iniciantes</h3><p>Saiba como fazer backup, restaurar ou reinstalar o Windows e evitar a perda de arquivos durante a formatação.</p><div class="card-foot"><span>Muito Mais Tech</span><span>6 min de leitura</span></div></div></a>
 <a class="article-card" href="/como-formatar-notebook-2027/"><div class="card-media"><img src="/imagens/como-formatar-notebook-2027-capa.webp" width="1200" height="675" alt="Notebook preparado para recuperação do sistema e backup" decoding="async" loading="lazy"><span class="badge">Tutoriais</span></div><div class="card-body"><div class="card-cat">Tutoriais</div><h3>Como formatar notebook em 2027: guia completo com backup</h3><p>Aprenda a redefinir ou reinstalar o Windows do notebook, preservar seus arquivos com backup e instalar os drivers.</p><div class="card-foot"><span>Muito Mais Tech</span><span>6 min de leitura</span></div></div></a>
 <a class="article-card" href="/como-instalar-windows-11-2027/"><div class="card-media"><img src="/imagens/como-instalar-windows-11-2027-capa.webp" width="1200" height="675" alt="Pendrive conectado ao notebook para instalar Windows 11" decoding="async" loading="lazy"><span class="badge">Tutoriais</span></div><div class="card-body"><div class="card-cat">Tutoriais</div><h3>Como instalar Windows 11 em 2027 pelo pendrive: guia passo a passo</h3><p>Confira os requisitos, crie um pendrive inicializável e instale o Windows 11 passo a passo.</p><div class="card-foot"><span>Muito Mais Tech</span><span>6 min de leitura</span></div></div></a>
@@ -198,7 +203,7 @@
 <h4>Categorias</h4>
 <a href="/ebooks/">E-books</a>
 <a href="/#tutoriais">Tutoriais</a>
-<a href="/#novidades">Novidades</a><a href="/celulares/">Celulares</a>
+<a href="/#novidades">Novidades</a><a href="/celulares/">Celulares</a><a href="/comparativos/">Tech Finder</a>
 </div>
 <div class="footer-col">
 <h4>Sobre & Contato</h4>
@@ -220,3 +225,4 @@
 <span>Participante do Programa de Afiliados Mercado Livre</span>
 </div>
 </footer></body></html>
+
