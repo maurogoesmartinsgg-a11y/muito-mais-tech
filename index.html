@@ -14,7 +14,7 @@
 .hero-side-illustrated .hero-card-content{position:relative;z-index:1}
 .hero-side-illustrated .hero-card h3{color:#f7fff9;text-shadow:0 1px 4px #000}
 .hero-side-illustrated .hero-card p{color:#d4e5da;text-shadow:0 1px 3px #000}
-</style><link rel="stylesheet" href="/tech-finder/advisor.css?v=1"></head><body><header class="site-header">
+</style><link rel="stylesheet" href="/tech-finder/advisor.css?v=1"><link rel="stylesheet" href="/tech-finder/quick.css?v=1"><script defer src="/tech-finder/quick.js?v=1"></script></head><body><header class="site-header">
 <div class="nav-inner">
 <a class="brand" href="/" aria-label="Muito Mais Tech - início"><img src="/imagens/logo-muito-mais-tech.svg" alt="Muito Mais Tech" width="190" height="43" style="width:190px;max-width:100%;height:auto;display:block"></a>
 
@@ -43,13 +43,11 @@
 <div class="hero-grid" id="hero-container">
 <section id="tech-finder" class="tf-hero" aria-labelledby="tf-title">
 <div class="tf-top"><div class="tf-label"><span class="tf-signal"></span> TECH FINDER</div><span id="tf-count" class="tf-count" aria-live="polite">Catálogo de tecnologia</span></div>
-<h2 id="tf-title">Vai comprar tecnologia? Vamos ajudar você a escolher.</h2><p>Encontre a melhor decisão para seu orçamento e suas necessidades.</p>
-<div id="tfa-home-entry" class="tfa-entry"><div class="tfa-choices">
-<a class="tfa-choice" href="/comparativos/?modo=choose#assistente"><strong>Quero comprar</strong><small>Encontre opções para meu orçamento.</small></a>
-<a class="tfa-choice" href="/comparativos/?modo=upgrade#assistente"><strong>Quero fazer upgrade</strong><small>Planeje quanto investir na troca.</small></a>
-<a class="tfa-choice" href="/comparativos/?modo=compare#assistente"><strong>Estou entre dois produtos</strong><small>Compare preços e critérios de compra.</small></a>
-<a class="tfa-choice" href="/comparativos/?modo=offer#assistente"><strong>Encontrei uma oferta</strong><small>Veja como o preço se compara à referência.</small></a>
-</div><a class="tfa-secondary" href="/comparativos/">Ver artigos comparativos →</a></div>
+<h2 id="tf-title">Antes de comprar, descubra se vale a pena.</h2><p>Compare produtos e encontre a melhor escolha para suas necessidades.</p><div id="tfa-home-entry" class="tfa-entry tfq-entry">
+<form class="tfq-search" action="/comparativos/#assistente" method="get"><label for="tfq-home-search">O que você está pensando em comprar?</label><div><input id="tfq-home-search" name="busca" type="search" placeholder="Ex.: POCO X7 Pro, RTX 5060, PS5" required maxlength="100"><button type="submit">Encontrar opções →</button></div></form>
+<div class="tfq-categories" aria-label="Categorias"><a href="/comparativos/?categoria=Celulares#assistente">Celulares</a><a href="/comparativos/?categoria=Placas+de+vídeo#assistente">Placas de vídeo</a><a href="/comparativos/?categoria=Notebooks#assistente">Notebooks</a><a href="/comparativos/?categoria=Playstation#assistente">PlayStation</a></div>
+<a class="tfq-link" href="/comparativos/">Ver comparativos e guias de compra →</a>
+</div>
 <details id="tfa-legacy-search"><summary class="tfa-secondary" style="cursor:pointer;color:#46ef90;margin-top:12px">Pesquisar diretamente no catálogo de ofertas</summary><div class="tf-modes" role="group" aria-label="Modo de pesquisa"><button type="button" class="tf-mode" data-mode="budget" aria-pressed="true">Encontrar por orçamento</button><button type="button" class="tf-mode" data-mode="compare" aria-pressed="false">Comparar produtos</button></div>
 <form id="tf-form">
 <div class="tf-field"><label for="tf-category">O que você procura?</label><select id="tf-category" disabled><option>Carregando categorias…</option></select></div>
