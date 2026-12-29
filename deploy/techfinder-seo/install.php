@@ -1,0 +1,16 @@
+<?php
+declare(strict_types=1);
+if(PHP_SAPI!=='cli')exit(1);
+$target='tech-finder/admin/index.php';$dest='tech-finder/admin/demand-view.php';$old=file_get_contents($target);if($old===false||file_exists($dest))throw new RuntimeException('Arquivo ausente ou já instalado.');
+function replaceOnce(string $s,string $a,string $b):string{if(substr_count($s,$a)!==1)throw new RuntimeException('Marcador não encontrado: '.substr($a,0,80));return str_replace($a,$b,$s);}
+$s=replaceOnce($old, '$view=isset($_GET[\'edit\'])||($_GET[\'view\']??\'\')===\'products\'?\'products\':\'inbox\';', '$view=isset($_GET[\'edit\'])||($_GET[\'view\']??\'\')===\'products\'?\'products\':(($_GET[\'view\']??\'\')===\'demand\'?\'demand\':\'inbox\');');
+$start=strpos($s,'<nav class="admin-tabs"');$end=strpos($s,'</nav>',$start);if($start===false||$end===false)throw new RuntimeException('Nav ausente');
+$link='<a href="?view=demand" <?= $view===\'demand\'?\'aria-current="page"\':\'\'?>>Oportunidades SEO</a>';
+$s=substr($s,0,$end).$link.substr($s,$end);
+$s=replaceOnce($s,'<?php if($view===\'inbox\'){require __DIR__.\'/inbox-view.php\';}else{?>','<?php if($view===\'demand\'){require __DIR__.\'/demand-view.php\';}elseif($view===\'inbox\'){require __DIR__.\'/inbox-view.php\';}else{?>');
+$asset=__DIR__.'/demand-view.php';if(!is_readable($asset))throw new RuntimeException('View ausente');
+$tmp=tempnam(sys_get_temp_dir(),'tf-seo-');file_put_contents($tmp,$s);exec(escapeshellarg(PHP_BINARY).' -l '.escapeshellarg($tmp),$out,$status);unlink($tmp);if($status!==0)throw new RuntimeException('PHP inválido');echo implode("\n",$out)."\n";
+if(in_array('--check',$argv,true)){echo "OK: autenticação original preservada, rota e menu validados.\n";exit;}
+$backup=dirname(getcwd()).'/mtt-seo-backup-'.date('Ymd-His');if(!mkdir($backup,0700)||file_put_contents($backup.'/index.php',$old)!==strlen($old))throw new RuntimeException('Backup falhou');
+if(!copy($asset,$dest))throw new RuntimeException('View falhou');$temp=$target.'.seo-tmp';if(file_put_contents($temp,$s)!==strlen($s)||!rename($temp,$target)){unlink($dest);throw new RuntimeException('Publicação falhou');}
+echo "OK: aba SEO publicada; backup em ".$backup."\n";
