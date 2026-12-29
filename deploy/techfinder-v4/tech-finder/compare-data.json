@@ -1,0 +1,12 @@
+{
+  "products": [
+    {"id":"editorial-poco-x7-pro-8-256","name":"POCO X7 Pro — 8 GB / 256 GB","category":"Celulares","price":2850,"priceDate":"2026-12-25","condition":"Referência editorial · Mercado Livre","offer":"https://meli.la/2thd1Re","affiliate":true,"image":"/tech-finder/poco-x7-pro-ilustracao.webp","source":"https://www.oficinadanet.com.br/smartphones/comparacao-xiaomi-poco-x7-pro,xiaomi-poco-x8-pro","specs":{"Processador":"Dimensity 8400 Ultra","Memória RAM":"8 GB","Armazenamento":"256 GB","Tela":"AMOLED 6,67″","Taxa de atualização":"120 Hz","Bateria":"6000 mAh","Carregamento":"90 W","Câmera traseira":"50 MP OIS + 8 MP","AnTuTu":"1.733.000 pontos"}},
+    {"id":"editorial-poco-x8-pro-8-256","name":"POCO X8 Pro — 8 GB / 256 GB","category":"Celulares","price":3455.53,"priceDate":"2026-12-25","condition":"Referência editorial · Mercado Livre","offer":"https://meli.la/2tejtSr","affiliate":true,"image":"/tech-finder/poco-x8-pro-ilustracao.webp","source":"https://www.oficinadanet.com.br/smartphones/comparacao-xiaomi-poco-x7-pro,xiaomi-poco-x8-pro","specs":{"Processador":"Dimensity 8500 Ultra","Memória RAM":"8 GB","Armazenamento":"256 GB","Tela":"AMOLED 6,59″","Taxa de atualização":"120 Hz","Bateria":"6500 mAh","Carregamento":"100 W","Câmera traseira":"50 MP OIS + 8 MP","AnTuTu":"1.990.000 pontos"}},
+    {"id":"iphone-17e","name":"iPhone 17e — 256 GB","category":"Celulares","source":"https://muitomaistech.com/iphone-16-ou-17e-2027/","offer":"https://www.apple.com/br/shop/buy-iphone/iphone-17e","affiliate":false,"price":5999,"priceDate":"2026-12-28","condition":"Referência editorial · Apple Brasil","specs":{"Processador":"A19","Tela":"OLED 6,1″","Taxa de atualização":"60 Hz","Armazenamento":"256 GB","Câmera traseira":"48 MP","GPU":"4 núcleos"}}
+  ],
+  "articles":[
+    {"pair":["editorial-poco-x7-pro-8-256","editorial-poco-x8-pro-8-256"],"url":"/poco-x7-pro-vs-poco-x8-pro/","title":"POCO X7 Pro vs POCO X8 Pro"},
+    {"pair":["iphone-16","iphone-17"],"url":"/iphone-16-ou-17-qual-comprar-2027/","title":"iPhone 16 ou iPhone 17"},
+    {"pair":["iphone-16","iphone-17e"],"url":"/iphone-16-ou-17e-2027/","title":"iPhone 16 ou iPhone 17e"}
+  ]
+}
