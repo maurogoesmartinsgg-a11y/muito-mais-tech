@@ -1,0 +1,31 @@
+<?php
+declare(strict_types=1);
+$base=__DIR__;
+$root=getcwd();
+function one(string $s,string $from,string $to):string{if(substr_count($s,$from)!==1)throw new RuntimeException('Marcador ausente/duplicado: '.substr($from,0,90));return str_replace($from,$to,$s);}
+function assets(string $s):string{$s=preg_replace('~/tech-finder/quick\.js\?v=\d+~','/tech-finder/quick.js?v=4',$s);return one($s,'</head>','<link rel="stylesheet" href="/tech-finder/compare.css?v=1"><script defer src="/tech-finder/compare.js?v=1"></script></head>');}
+function widget(string $first='',string $second=''):string{return '<section class="tfc" data-tfc data-first="'.$first.'" data-second="'.$second.'"><h2>Compare com outro aparelho</h2><noscript><p>Ative o JavaScript para comparar.</p></noscript></section>';}
+$changes=[];$category='comparativos/index.html';$poco='poco-x7-pro-vs-poco-x8-pro/index.html';
+foreach([$category,$poco,'iphone-16-ou-17-qual-comprar-2027/index.html','iphone-16-ou-17e-2027/index.html','tech-finder/quick.js'] as $f){$v=file_get_contents($f);if($v===false)throw new RuntimeException('Ausente: '.$f);$old[$f]=$v;}
+$s=$old[$category];$s=one($s,'<section class="tfa tfq" id="assistente" data-tfq-catalog>',str_replace('<section class="tfc"','<section id="assistente" class="tfc"',str_replace('Compare com outro aparelho','Compare dois produtos',widget())).'<section class="tfa tfq" id="ofertas" data-tfq-catalog>');$s=one($s,'O que você está pensando em comprar?','Pesquisar ofertas');$s=str_replace('Comparar outros modelos, planejar upgrade ou checar oferta','Outras ferramentas (opcional)',$s);$changes[$category]=assets($s);
+$s=$old[$poco];$s=preg_replace('~<details class="tfq-extra" data-tfq-check hidden>.*?</details>~s','',$s,-1,$count);if($count!==1)throw new RuntimeException('Oferta check ausente');$s=one($s,'<a class="tfq-link" href="/comparativos/?modo=compare#busca-avancada">Comparar com outro aparelho →</a>','');$s=one($s,'<p class="tfq-note">Preços informados','<div class="tfq-profile-table" data-tfq-games hidden><table><thead><tr><th>Jogo / teste</th><th>X7 Pro</th><th>X8 Pro</th></tr></thead><tbody><tr><td>AnTuTu</td><td>1.733.000</td><td>1.990.000</td></tr><tr><td>Call of Duty Mobile</td><td>90 FPS</td><td>90 FPS</td></tr><tr><td>Genshin Impact</td><td>60 FPS</td><td>60 FPS</td></tr><tr><td>Fortnite</td><td>60 FPS</td><td>60 FPS</td></tr><tr><td>Asphalt Legends</td><td>60 FPS</td><td>60 FPS</td></tr><tr><td>Mortal Kombat</td><td>60 FPS</td><td>60 FPS</td></tr><tr><td>Wuthering Waves</td><td>45 FPS</td><td>45 FPS</td></tr><tr><td>Tower of Fantasy</td><td>67 FPS</td><td>88 FPS</td></tr><tr><td>Temperatura externa (1h de Genshin)</td><td>43 °C</td><td>46 °C</td></tr></tbody></table><p>Testes de terceiros, não realizados pela MTT; resultados variam com versão e opções gráficas. <a href="https://www.oficinadanet.com.br/roda-liso/68492-poco-x8-pro-roda-liso" rel="noopener noreferrer" target="_blank">Fonte: Oficina da Net</a>.</p></div><p class="tfq-note">Preços informados');
+$anchor='</section>'; $start=strpos($s,'data-tfq-poco');$end=strpos($s,$anchor,$start);if($start===false||$end===false)throw new RuntimeException('POCO section');$end+=strlen($anchor);$s=substr($s,0,$end).widget('editorial-poco-x7-pro-8-256').substr($s,$end);$changes[$poco]=assets($s);
+foreach(['iphone-16-ou-17-qual-comprar-2027/index.html','iphone-16-ou-17e-2027/index.html'] as $f){$s=$old[$f];$pos=strpos($s,'</h1>');if($pos===false)throw new RuntimeException('h1 ausente '.$f);$pos+=5;$s=substr($s,0,$pos).widget('iphone-16').substr($s,$pos);$changes[$f]=assets($s);}
+$s=$old['tech-finder/quick.js'];
+$s=one($s,",check=q('[data-tfq-check]');priority.hidden=false;check.hidden=false;", ";priority.hidden=false;");
+$a=strpos($s," const price=q('#tfq-check-price')");$b=strpos($s," pilot.querySelectorAll", $a===false?0:$a);if($a===false||$b===false)throw new RuntimeException('check handler');$s=substr($s,0,$a).substr($s,$b);
+$s=one($s,"upgrade.hidden=goal!=='upgrade';","upgrade.hidden=goal!=='upgrade';q('[data-tfq-games]').hidden=goal!=='play';");
+$s=one($s,'Se o X7 Pro já atende ao seu uso, não vale pagar a diferença apenas pela geração mais nova.','Com o X7 Pro você mantém 8 GB de RAM, 256 GB de armazenamento, tela AMOLED 120 Hz e câmera principal de 50 MP com OIS. O X8 Pro tem bateria 500 mAh maior, carregamento de 100 W contra 90 W e chip mais recente.');
+$s=one($s,'Nos testes de terceiros citados abaixo, os dois atingiram 60 FPS em Genshin Impact. O X8 Pro foi melhor em Tower of Fantasy (88 contra 67 FPS). Pague mais se esse benefício for relevante para você.','O X8 Pro marcou cerca de 14,8% a mais no AnTuTu, mas os dois empataram em vários jogos. Confira FPS e temperatura na tabela.');
+$s=one($s,'Se o X7 Pro ainda atende bem, manter o aparelho é uma opção. Calcule quanto o upgrade custaria de verdade.','O X8 Pro oferece bateria de 6500 mAh contra 6000 mAh e chip mais recente, mas não aumenta o FPS em todos os jogos. Se o X7 Pro ainda atende bem, mantenha o aparelho e calcule o custo líquido antes de trocar.');
+$changes['tech-finder/quick.js']=$s;
+foreach($changes as $f=>$v)if(strlen($v)<100||$v===$old[$f])throw new RuntimeException('Mudança inválida '.$f);
+$assets=['compare.js','compare.css','compare-data.json','compare-demand.php'];foreach($assets as $f){if(!is_readable($base.'/tech-finder/'.$f)||file_exists('tech-finder/'.$f))throw new RuntimeException('Asset ausente ou já existe: '.$f);}
+if(in_array('--check',$argv,true)){echo "OK: ".count($changes)." arquivos, ".count($assets)." assets. Sem alterações.\n";exit;}
+$backup=dirname($root).'/mtt-techfinder-v4-backup-'.date('Ymd-His');if(!mkdir($backup,0700))throw new RuntimeException('backup');
+foreach($old as $f=>$v)if(file_put_contents($backup.'/'.str_replace('/','_',$f),$v)!==strlen($v))throw new RuntimeException('backup '.$f);
+$done=[];$new=[];try{
+foreach($assets as $f){$dest='tech-finder/'.$f;if(!copy($base.'/tech-finder/'.$f,$dest))throw new RuntimeException('copy '.$f);$new[]=$dest;}
+foreach($changes as $f=>$v){$temp=$f.'.tfc-tmp';if(file_put_contents($temp,$v)!==strlen($v)||!rename($temp,$f))throw new RuntimeException('write '.$f);$done[]=$f;}
+}catch(Throwable $e){foreach($done as $f)file_put_contents($f,$old[$f]);foreach($new as $f)unlink($f);throw $e;}
+echo "OK: publicado; backup ".$backup."\n";
